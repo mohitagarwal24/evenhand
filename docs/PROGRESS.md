@@ -2,7 +2,7 @@
 
 ## Current stage
 
-The Gno contracts have been exercised through both signed settlement paths on a local chain. The browser site has a market board, an interactive curve comparison, a court walkthrough, and scroll-linked motion. The next release step is to confirm a funded Onyx signing key and fresh version path, then run the namespaced verification before submitting any package.
+The Gno contracts have passed both signed settlement paths on a local chain. The browser site has a market board, an interactive curve comparison, a court walkthrough, and scroll-linked motion. The source is public. The five intended `v1` paths are available on Onyx. Fund the `evenhand-onyx` signing key with testnet GNOT, then sign the package submissions and check GPAS activation. [Public repository](https://github.com/mohitagarwal24/evenhand)
 
 ## Verified work
 
@@ -10,10 +10,10 @@ The Gno contracts have been exercised through both signed settlement paths on a 
 | --- | --- |
 | Contracts | Gno tests and lint passed across the five modules. The rewritten, versioned release also passed its tests. |
 | Fact market | Signed local trades, observation of a Gno chain fact, YES settlement and redemption passed. |
-| Jury market | Signed local proposal and dispute, rejection of a trader's ballot, eligible reveals, NO ruling and redemption passed. The contract suite checks bond refunds when quorum is missed. |
+| Jury market | Signed local proposal and dispute, recusal after the trader sold every share, eligible reveals, a NO ruling, and the challenger's winning redemption passed. The former holder received zero. The contract suite checks bond refunds when quorum is missed. |
 | Market board | Earlier browser checks exercised live local RPC, populated results, an empty realm, fallback labels and the gnoweb links. |
 | Scroll motion | Offline Chrome verified the market rule and canvas traces in both scroll directions, the one-time court entry, keyboard use, reduced motion, and static content with JavaScript disabled. Layout checked at 320, 390, 768, 1024 and 1440 px. |
-| Deployment | The verify script and release procedure are in the repo. Live deployment, GPAS activation, wallet testing and public links are pending. |
+| Deployment | The intended `evenhand-onyx` `v1` release passed namespaced tests and lint. Funding, signing, GPAS activation, and live wallet verification are pending. |
 
 The signed run's [gas measurements](gas.md) are local observations. Collect Onyx measurements after activation.
 
@@ -21,10 +21,11 @@ The signed run's [gas measurements](gas.md) are local observations. Collect Onyx
 
 ### December 8 release review
 
-- Matched the project against the [DoraHacks submission requirements](https://dorahacks.io/hackathon/gnome-tavern/detail#what-your-submission-needs). The deadline is December 18, 2026 at 01:00 UTC. The live testnet realm, public source and demo video are the remaining submission deliverables.
+- Confirmed the December 18, 2026 at 01:00 UTC deadline. The live testnet realm and demo video are the remaining submission deliverables. [DoraHacks submission requirements](https://dorahacks.io/hackathon/gnome-tavern/detail#what-your-submission-needs)
 - Reran Gno v1.8.1 tests and lint on all five modules, both at their local paths and in a versioned release with a test address. Chrome passed the responsive layout, chart input, court staging, keyboard navigation and fallback checks. Verified the 223 reference frames and the backup manifest.
 - Updated the deploy script to verify a release using a public address and query Onyx by exact package path. The read-only Onyx checks distinguished active, inert and absent packages, rejected differing active source, and confirmed the external dependencies are active.
-- Expanded the signed rehearsal to sell the trader's entire YES position, assert the fact and jury redemption amounts, and print transaction hashes and storage fees. The reveal and finalization calls now wait for the actual case deadlines.
+- Expanded and reran the signed rehearsal. It verified the full YES sale, the former holder's recusal, exact fact and jury redemption amounts, and both settled Render pages. The reveal and finalization calls now wait for the actual case deadlines. The script prints transaction hashes and storage fees.
+- Published the application and its documentation and verified a fresh clone. [Public repository](https://github.com/mohitagarwal24/evenhand)
 
 ### Workspace and scroll-motion pass
 

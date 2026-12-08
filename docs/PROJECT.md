@@ -52,7 +52,7 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 
 ### 4. Assemble the submission
 
-- [ ] Publish the source repository and verify a fresh clone.
+- [x] Publish the source repository and verify a fresh clone. [Evenhand on GitHub](https://github.com/mohitagarwal24/evenhand)
 - [ ] Record the working Onyx demo. Show the fact path, the trader's rejected ballot, the court's reasons and the resulting payouts.
 - [ ] Verify the live realm, public source, README, working video and short description from a signed-out client.
 - [ ] Submit to DoraHacks under Evenhand. Use the verified links for the release announcement. [Gnome Tavern](https://dorahacks.io/hackathon/gnome-tavern)
