@@ -13,7 +13,9 @@ Evenhand presents market values and case evidence as the page's main visuals. Ke
 | Typography | Geist for headings and body. IBM Plex Mono for axes, market prices and status. |
 | Layout | Integrated dark masthead and hero, bright market board, split court, aligned liquidity chart, and a cobalt footer with a large Evenhand wordmark. Stack on phones. |
 
-The market board shows its data source and links real rows to gnoweb. The court case uses native expandable rows paired with an evidence diagram for the selected stage. The hero and liquidity controls share the selected probability. The chart controls and legend expose values as text.
+The masthead links to the market board, court walkthrough, pricing chart and public source. The hero links to the deployed Markets and Court realms. `web/realms.mjs` supplies those links, the market board's RPC target and the presentation's realm links from one Onyx market path. The `?local` and `?realm=…` overrides use the same configuration. Without JavaScript, the hero links lead to the local board and walkthrough.
+
+The market board names the data source and links realm rows to gnoweb. Loading and confirmed empty responses use a message panel. Sample rows appear in the static page and in a labeled fallback after an unavailable or invalid response. A row marked **Demo** is a realm record with its demo flag set. The court walkthrough uses native expandable rows paired with an evidence diagram for the selected stage. The hero and liquidity controls share the selected probability. The chart controls and legend expose values as text.
 
 ## Reference decisions
 
@@ -37,5 +39,5 @@ Scroll-driven updates are batched with animation frames. Keep anchors, keyboard 
 - Scroll down and back up, test the page at mobile and desktop sizes, and open a deep link directly to the court.
 - Use Tab and the keyboard to reach disclosures and move sliders. Confirm the selected value and both chart readouts update.
 - Enable `prefers-reduced-motion` and check the chart paths and court evidence are immediately legible.
-- Compare with the static or no-JavaScript view for visible content, and verify sample/Onyx labels and fallback messaging.
+- Verify the loaded realm, confirmed empty, loading and fallback states. Verify demo labels with a populated response, check the configured Markets and Court links, and compare with the no-JavaScript sample board.
 - Review the browser-rendered page before updating `docs/PROGRESS.md`.

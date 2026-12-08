@@ -6,6 +6,7 @@
   <title>Evenhand presentation</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="realms.mjs"></script>
   <style>
     .deck { max-width: 1100px; margin: 2rem auto; }
     .slide { min-height: 70vh; padding: 8%; border: 1px solid var(--line); background: var(--sheet); display: grid; align-content: center; margin-block: 1rem; }
@@ -17,6 +18,7 @@
     .deck-nav { display: flex; gap: .8rem; align-items: center; }
     .deck-nav button { border: 1px solid var(--line); padding: .5rem .8rem; font: inherit; background: var(--sheet); color: var(--ink); }
     .deck-nav button:enabled { cursor: pointer; }
+    .release-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
     @media print {
       @page { size: landscape; margin: 0; }
       body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -38,7 +40,7 @@
     <section class="slide"><p class="eyebrow">Pricing</p><h2>A Gaussian curve for binary odds.</h2><p>The pm-AMM models arbitrage loss across odds. Integer complete sets govern solvency and redemption.</p></section>
     <section class="slide"><p class="eyebrow">Reuse</p><h2>Other realms can use the court.</h2><p>Reuse the pricing, ledger or jury package. A realm can open a case with its own conflict set and eligibility cutoff.</p></section>
     <section class="slide"><p class="eyebrow">Local rehearsal</p><h2>Two markets, two settlement routes.</h2><p>Signed local transactions verified fact settlement, a trader's rejected vote, a NO ruling and redemption. A sample buy used about 14M gas.</p></section>
-    <section class="slide"><p class="eyebrow">Testnet release</p><h2>Rehearse, activate, then record.</h2><p>Run the signed flow on Onyx, publish the transaction links, and demonstrate the same trace from the public realm.</p></section>
+    <section class="slide"><p class="eyebrow">Testnet release</p><h2>Markets and Court are deployed on Onyx.</h2><p>Inspect both public realms. The signed settlement rehearsal ran on a local Gno chain.</p><p class="release-links"><a href="index.html#markets" data-realm-link="markets">Open Markets</a><a href="index.html#case" data-realm-link="court">Open Court</a></p></section>
     <section class="slide"><p class="eyebrow">Integration</p><h2>Start with one real adopter.</h2><p>Use the reusable court in another realm and validate the settlement and custody design before mainnet.</p></section>
     <nav class="deck-nav" aria-label="Slides" hidden><button type="button" id="prev">← Previous</button><output id="slide-index" aria-live="polite"></output><button type="button" id="next">Next →</button></nav>
   </main>

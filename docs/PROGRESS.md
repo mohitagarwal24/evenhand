@@ -2,7 +2,7 @@
 
 ## Current stage
 
-The Gno contracts have passed both signed settlement paths on a local chain. The browser site has a market board, an interactive curve comparison, a court walkthrough, and scroll-linked motion. The source is public. Onyx credited the `evenhand-onyx` signing address, and all five `v1` paths were available at preflight. The next step is to sign the package submissions and check GPAS activation. [Public repository](https://github.com/mohitagarwal24/evenhand)
+All five `v1` packages are active on Onyx and match the public source after the namespace rewrite. Both signed settlement paths passed locally. Onyx currently has zero markets and zero court cases. The next chain milestone is to seed and settle a fact market and a disputed jury market with testnet wallets. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Onyx Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
 
 ## Verified work
 
@@ -13,11 +13,19 @@ The Gno contracts have passed both signed settlement paths on a local chain. The
 | Jury market | Signed local proposal and dispute, recusal after the trader sold every share, eligible reveals, a NO ruling, and the challenger's winning redemption passed. The former holder received zero. The contract suite checks bond refunds when quorum is missed. |
 | Market board | Earlier browser checks exercised live local RPC, populated results, an empty realm, fallback labels and the gnoweb links. |
 | Scroll motion | Offline Chrome verified the market rule and canvas traces in both scroll directions, the one-time court entry, keyboard use, reduced motion, and static content with JavaScript disabled. Layout checked at 320, 390, 768, 1024 and 1440 px. |
-| Deployment | The funded `evenhand-onyx` `v1` release passed namespaced tests and lint. Signing, GPAS activation, and live wallet verification are pending. |
+| Deployment | The `v1` release is active on Onyx. All 12 non-test Gno source files match. Both realm pages render and their JSON queries return empty results. A signed Onyx wallet trade and settlement walkthrough are pending. |
 
-The signed run's [gas measurements](gas.md) are local observations. Collect Onyx measurements after activation.
+The [gas measurements](gas.md) distinguish signed local lifecycle calls from Onyx deployment receipts and initial realm storage. Signed Onyx lifecycle measurements are still pending.
 
 ## Development log
+
+### December 8 Onyx activation and review
+
+- Verified the five active package paths, source files, public gnoweb pages, and empty market and court JSON results against Onyx. The user signed the package submissions.
+- The product review found that `v1` implements the chosen reusable settlement layer and binary market. Earlier sketches for a pluggable resolver and a predicted-versus-realized LP loss meter are beyond this release's four typed facts and model comparison.
+- The contract review confirmed local tests and lint. It identified the need to document bond treatment for a decisive INVALID ruling and wait for a later block timestamp after juror registration. Both are now in the release documentation.
+- Extended the signed local rehearsal to check each bond recipient against the finalization receipt. Both settlements, the former holder's recusal, bond transfers, exact redemptions and the public Render results passed.
+- Refined the website and connected the board to the Onyx `v1` realm. Chrome verified the actual empty realm response, marked sample and fallback states, six viewport widths, keyboard controls, and reduced motion. The 10-page PDF deck now links to both realms.
 
 ### December 8 release review
 

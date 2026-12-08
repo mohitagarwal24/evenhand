@@ -2,7 +2,7 @@
 
 Evenhand is a settlement layer for prediction markets on Gno.land. A market commits to its rules when it opens. A disputed outcome goes to jurors who registered before that market existed. The court uses the market's address history to recuse everyone who has held a position, as well as the creator, proposer and challenger. The ruling and the reasons are public.
 
-**Status** · Implemented and exercised on a local Gno chain. Onyx deployment and its public submission links are pending.
+**Status** · `v1` is live on the Onyx testnet. Both settlement paths have been exercised on a signed local chain. The signed Onyx walkthrough is pending. [Open Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Open Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
 
 ## Run locally
 
@@ -18,7 +18,7 @@ The smoke script uses an isolated local node and disposable keys. It exercises t
 
 To explore gnoweb with an empty workspace, start `gnodev local` at the repo root and open [the market realm](http://127.0.0.1:8888/r/evenhand/markets) or [the court](http://127.0.0.1:8888/r/evenhand/court). Use the realm action links or send direct `gnokey maketx call` transactions.
 
-To run the web explainer, use `python3 -m http.server 4173 --directory web` and open [the local site](http://127.0.0.1:4173/). Add `?local` while the default gnodev RPC is running, or add `?realm=gno.land/r/<address>/evenhand/markets/v1` for a published Onyx realm. The board labels sample and demo data.
+To run the web explainer, use `python3 -m http.server 4173 --directory web` and open [the local site](http://127.0.0.1:4173/). The board reads the published Onyx `v1` realm by default and labels sample and demo data. Add `?local` while the default gnodev RPC is running, or add `?realm=gno.land/r/<address>/evenhand/markets/v1` to read another Onyx realm.
 
 ## Market lifecycle
 

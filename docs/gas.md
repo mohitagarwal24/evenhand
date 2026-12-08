@@ -18,3 +18,15 @@ These are `GAS USED` readings from the initial signed gnodev smoke run on Gno v1
 | Withdraw creator fees | 6.20M |
 
 Reproduce with `./scripts/smoke-local.sh`.
+
+## Onyx `v1` deployment
+
+The package submission receipts recorded the following gas usage. The current deposits for the two active realms come from the Onyx `vm/qstorage` query. Trade and settlement measurements still require signed calls on Onyx.
+
+| Package | Submission block | Submission gas used | Initial realm storage | Realm deposit |
+| --- | ---: | ---: | ---: | ---: |
+| `pmamm` | 1,714,048 | 11,489,246 | | |
+| `shares` | 1,714,082 | 6,716,523 | | |
+| `jury` | 1,714,320 | 9,308,617 | | |
+| `court` | 1,714,343 | 23,194,494 | 34,678 bytes | 3,467,800 ugnot |
+| `markets` | 1,714,360 | 43,509,002 | 49,830 bytes | 4,983,000 ugnot |

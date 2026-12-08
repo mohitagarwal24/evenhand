@@ -13,6 +13,8 @@
 | `FinalizeJury`, `ForceInvalid` | Permissionless. Carries out an uncontested proposal, applies a qualifying court ruling, or releases an invalid market. Both bonds return when a dispute has no decisive ruling. |
 | `Redeem` | Pays the immediate caller once after settlement. The position is cleared before the transfer. |
 
+A decisive majority for INVALID overturns the YES or NO proposal. The challenger recovers its bond and the INVALID majority shares the proposer's bond. If quorum or a strict majority is missing, both parties recover their bonds.
+
 ## Court
 
 | Action | Authority and effects |

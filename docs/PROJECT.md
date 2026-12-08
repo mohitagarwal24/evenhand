@@ -10,7 +10,7 @@ The market and court run as Gno realms. gnoweb exposes source, state and actions
 - **Fact markets.** An eligible transaction can observe a block-height threshold, an address-balance threshold, an address registry record count, or an earlier market settling YES. The registry count includes deleted records. A qualifying observation before close settles YES. After close, an unobserved fact settles NO through a finalization transaction.
 - **Jury markets.** Anyone can propose YES or NO with the exact bond and a reason within the proposal window. A different address can challenge with a matching bond. The market sends the court the opener's rules hash, cutoff and a frozen conflict set covering the creator, proposer, challenger and every recorded holder. An uncontested proposal becomes final after the challenge window. A missed proposal window closes INVALID.
 - **Court.** A named account stakes before the market's eligibility cutoff. Eligible jurors make case-bound commitments and reveal their votes and reasons within the published windows. Quorum and a strict majority determine a decisive result. Ties, insufficient reveals and an expired dispute without a timely ruling settle INVALID. Displayed reasons come from revealed votes.
-- **Payouts.** A winning share redeems for one ugnot. INVALID pays half a ugnot per share, rounded down once per redeemer. On a decisive dispute, the successful side recovers its bond and the majority shares the other bond. An inconclusive dispute refunds both bonds. Non-reveal penalties apply to juror stake independently of market collateral.
+- **Payouts.** A winning share redeems for one ugnot. INVALID pays half a ugnot per share, rounded down once per redeemer. A decisive ruling that upholds the proposal returns the proposer's bond. A decisive ruling that overturns it, including a majority for INVALID, returns the challenger's bond. The majority shares the other bond, with any division remainder returned to the successful party. An inconclusive dispute refunds both bonds. Non-reveal penalties apply to juror stake independently of market collateral.
 - **Reuse.** Other realms can import the pricing, share accounting, or jury package. A realm opening a court case supplies its own conflict set and eligibility cutoff.
 
 ## Architecture and important limits
@@ -46,8 +46,9 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 ### 3. Deploy the contracts to Onyx
 
 - [x] Select a funded signing key, a deployment address and a fresh version path. Generate a namespaced release copy and run `./scripts/deploy-onyx.sh --verify KEY VERSION`.
-- [ ] Publish `pmamm`, `shares`, `jury`, `court` and `markets` in dependency order. Confirm each required package is active through GPAS.
-- [ ] Confirm public Render pages and JSON from a fresh client. Check gas and storage on Onyx and place a wallet trade.
+- [x] Publish `pmamm`, `shares`, `jury`, `court` and `markets` in dependency order and verify that all five packages are active on-chain.
+- [x] Confirm the public Render pages and JSON from a fresh client. The initial deployment has zero markets and zero court cases.
+- [ ] Check transaction gas and storage on Onyx and place a wallet trade during demo seeding.
 - [ ] Register labeled demo jurors first, seed a fact and a jury market, and verify settlement, recusal, ruling, bond payouts and redemption in the deployed environment. Follow the [deployment and demo checklist](demo.md).
 
 ### 4. Assemble the submission

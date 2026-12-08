@@ -40,7 +40,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 .masthead nav { display: flex; gap: clamp(16px, 3.1vw, 44px); }
 .masthead nav a, .masthead-link, .footer nav a { font-size: .875rem; font-weight: 500; text-decoration: none; }
 .masthead nav a:hover, .masthead-link:hover, .footer a:hover { text-decoration: underline; }
-.masthead-link { justify-self: end; }
+.masthead-link { display: inline-flex; align-items: center; justify-self: end; gap: .6rem; min-height: 36px; padding-inline: .75rem; border: 1px solid #4a5575; white-space: nowrap; }
+.masthead-link span { color: #a9baff; }
 
 .hero {
   position: relative;
@@ -69,33 +70,37 @@ section[id] { scroll-margin-top: 1.5rem; }
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(28px, 5.3vw, 84px);
-  padding-block: clamp(58px, 9.5vw, 146px) clamp(62px, 10.1vw, 155px);
-  min-height: min(76svh, 760px);
+  padding-block: clamp(48px, 5.7vw, 92px) clamp(54px, 6.2vw, 104px);
+  min-height: min(66svh, 710px);
 }
 .hero-copy { min-width: 0; }
-.network { display: flex; align-items: center; gap: 9px; margin-bottom: clamp(22px, 3vw, 40px); color: #c0cbe9; font: 500 .77rem/1.4 var(--mono); }
-.network span { width: 6px; height: 6px; background: var(--green); }
+.network { display: flex; align-items: center; gap: 9px; margin-bottom: clamp(20px, 2.5vw, 34px); color: #c0cbe9; font: 500 .77rem/1.4 var(--mono); }
+.network::before { content: ""; width: 6px; height: 6px; background: #9fb0ff; }
 h1, h2, h3 { font-weight: 600; }
 h1 { font-size: clamp(3.1rem, 6vw, 6.4rem); line-height: .94; letter-spacing: -.071em; }
 h1 span { color: #a9baff; }
 h2 { font-size: clamp(2.25rem, 4.55vw, 4.7rem); line-height: .98; letter-spacing: -.058em; }
-.intro { max-width: 34ch; margin-top: clamp(22px, 3.2vw, 40px); color: #c4cadb; font-size: clamp(1rem, 1.32vw, 1.2rem); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: clamp(22px, 3.1vw, 40px); }
-.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 49px; padding: 0 15px; background: var(--ink); color: var(--white); font-weight: 600; font-size: .87rem; text-decoration: none; }
+.intro { max-width: 38ch; margin-top: clamp(19px, 2.3vw, 34px); color: #c4cadb; font-size: clamp(1rem, 1.32vw, 1.2rem); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: clamp(20px, 2.25vw, 32px); }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 0 13px; border: 1px solid transparent; background: var(--ink); color: var(--white); font-weight: 600; font-size: .875rem; text-decoration: none; }
 .button:hover { background: var(--blue); }
 .button:focus-visible { outline-color: var(--ink); }
 .hero .button { background: var(--green); color: var(--night); }
 .hero .button:hover { background: #f2ffbf; }
 .hero .button:focus-visible { outline-color: var(--green); }
+.hero .secondary-button { border-color: #4a5575; background: transparent; color: var(--white); }
+.hero .secondary-button:hover { background: #222c48; }
+.link-arrow > :last-child, [data-resolved] .link-arrow > :first-child { display: none; }
+[data-resolved] .link-arrow > :last-child { display: inline; }
 .text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-weight: 600; font-size: .875rem; }
-.hero .text-link { color: #e0e7ff; }
 
 .probability-instrument {
   min-width: 0;
   position: relative;
   padding: 0 clamp(17px, 2.25vw, 34px) clamp(16px, 2vw, 25px);
   border: 1px solid #394c83;
-  background: linear-gradient(156deg, #1d2b59, #111a33 53%, #12182a);
+  background: radial-gradient(ellipse at 18% 0%, #243568, transparent 72%), #12182a;
+  box-shadow: 0 28px 80px #07091066;
 }
 .probability-instrument::before { position: absolute; content: ""; inset: -1px auto auto -1px; width: 26%; height: 2px; background: #8099ff; }
 .probability-instrument figcaption {
@@ -111,7 +116,7 @@ h2 { font-size: clamp(2.25rem, 4.55vw, 4.7rem); line-height: .98; letter-spacing
 .probability-instrument label, .instrument-key { color: #c5d3fb; font: 400 .75rem/1.3 var(--mono); }
 .probability-instrument output { color: var(--green); font: 500 clamp(1.5rem, 4.05vw, 4rem)/1 var(--sans); letter-spacing: -.075em; font-variant-numeric: tabular-nums; }
 canvas { display: block; width: 100%; }
-#probability-chart { height: clamp(200px, 23vw, 330px); }
+#probability-chart { height: clamp(200px, 21vw, 304px); }
 .axis-label { margin-top: 5px; text-align: center; font: 400 .72rem/1.3 var(--mono); }
 .probability-instrument .axis-label { color: #c5d3fb; text-align: left; }
 .probability-controls { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 12px; }
@@ -122,10 +127,13 @@ body:not(.charts-ready) :is(canvas, .axis-label, input[type="range"], .range-lab
 .charts-ready .chart-fallback { display: none; }
 .chart-fallback { margin-top: 12px; font-size: .87rem; }
 
-.market-section { padding-block: clamp(44px, 6.1vw, 90px) clamp(58px, 7.8vw, 110px); }
-.section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: clamp(20px, 3vw, 36px); }
+.market-section { padding-block: clamp(40px, 4.55vw, 70px) clamp(58px, 7.3vw, 100px); }
+.section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: clamp(20px, 2.65vw, 36px); }
 .data-label { font: 500 .77rem/1.35 var(--mono); letter-spacing: .015em; }
-#live-status { color: var(--muted); padding-bottom: 3px; }
+#live-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; color: var(--muted); background: var(--white); border: 1px solid var(--line); }
+#live-status::before { content: ""; width: 7px; height: 7px; flex: 0 0 7px; background: currentColor; }
+[data-state="empty"] #live-status, [data-state="ready"] #live-status { color: var(--blue); border-color: #bac6ff; background: #eef0ff; }
+[data-state="fallback"] #live-status { color: #764509; border-color: #d8b88d; background: #fff4e5; }
 .market-rule { position: relative; height: 1px; background: var(--line); }
 .market-rule::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform: scaleX(var(--market-progress, 1)); transform-origin: left; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -139,12 +147,16 @@ tbody th { font-size: clamp(1.02rem, 1.65vw, 1.36rem); font-weight: 600; line-he
 tbody td { color: var(--muted); font-size: .87rem; line-height: 1.35; }
 tbody a:hover { color: var(--blue); }
 .market-result { color: var(--blue); font: 600 .85rem/1.35 var(--mono); white-space: nowrap; }
-.table-message { padding: 22px 0; color: var(--muted); text-align: left !important; }
-.section-note { margin-top: 10px; color: var(--muted); font-size: .83rem; }
+.demo-label { display: inline-block; margin-inline-start: .55em; padding: 2px 5px; background: #eef0ff; color: var(--blue); font: 500 .7rem/1.25 var(--mono); }
+.section-note { margin-top: 12px; color: var(--muted); font-size: .85rem; }
+.market-message { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px 32px; min-height: 125px; padding: clamp(16px, 2.45vw, 35px); background: var(--white); border: 1px solid var(--line); border-top: 0; }
+.market-message h3 { margin-bottom: 4px; font-size: clamp(1.13rem, 2vw, 1.55rem); letter-spacing: -.03em; }
+.market-message p { color: var(--muted); }
 
 .court { background: var(--court); color: var(--white); }
 .court-layout { padding-block: clamp(46px, 7vw, 100px); }
 .court-copy p { color: var(--court-muted); }
+.court-copy .text-link { margin-top: 10px; color: #dce4ff; }
 .case-file { position: relative; min-width: 0; border: 1px solid var(--court-line); padding: clamp(18px, 3.2vw, 42px); }
 .case-file::before { content: ""; position: absolute; inset: -1px -1px auto; height: 1px; background: var(--green); transform-origin: left; }
 .case-file > p { color: var(--court-muted); }
@@ -189,9 +201,7 @@ tbody a:hover { color: var(--blue); }
   h1 { font-size: clamp(3rem, 6.6vw, 5rem); }
 }
 @media (max-width: 760px) {
-  .masthead-inner { grid-template-columns: auto 1fr; gap: .4rem 1rem; min-height: 64px; }
-  .masthead nav { justify-self: end; }
-  .masthead-link { display: none; }
+  .masthead-inner { gap: .4rem 1rem; min-height: 64px; }
   .hero-layout, .pricing-layout { grid-template-columns: 1fr; }
   .hero-layout { gap: 38px; min-height: 0; padding-block: 45px 52px; }
   .intro { max-width: 38ch; }
@@ -200,24 +210,28 @@ tbody a:hover { color: var(--blue); }
   #probability-chart { height: clamp(174px, 33vw, 233px); }
   .pricing-layout { gap: 26px; }
 }
+@media (max-width: 580px) {
+  .masthead-inner { grid-template-columns: 1fr auto; gap: 0 .8rem; padding-block: 12px 6px; }
+  .masthead nav { grid-column: 1 / -1; grid-row: 2; gap: 20px; margin-top: 4px; }
+  .masthead nav a { display: inline-flex; align-items: center; min-height: 38px; }
+}
 @media (max-width: 480px) {
-  .masthead nav { gap: 11px; }
-  .masthead nav a { font-size: .81rem; }
+  .masthead nav a, .masthead-link { font-size: .81rem; }
   .brand { gap: 6px; font-size: 1.29rem; }
   .brand-mark { transform: scale(.86); margin-left: -2px; }
   h1 { font-size: clamp(2.5rem, 10.4vw, 4.3rem); }
   .probability-instrument figcaption { padding-block: 10px 12px; margin-bottom: 12px; }
   .price-readout { gap: 6px; }
   .probability-instrument label, .instrument-key { font-size: .65rem; }
-  .hero-actions { gap: 8px 16px; }
-  .hero-actions .text-link { font-size: .8rem; }
+  .hero-actions .button { gap: 12px; }
   .market-section table, thead, tbody { display: block; }
   .market-section table tr { display: grid; grid-template-columns: minmax(75px, 1fr) auto auto; gap: 3px 11px; }
   .market-section thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
   tbody tr { padding-block: 13px; }
   tbody th, tbody td { padding: 0; }
-  tbody th, td.table-message { grid-column: 1 / -1; margin-bottom: 4px; }
+  tbody th { grid-column: 1 / -1; margin-bottom: 4px; }
   .market-state { justify-self: end; }
+  .demo-label { margin-inline-start: .25em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .case-file.is-entering { animation: case-arrival 520ms cubic-bezier(.2, .75, .3, 1) both; }

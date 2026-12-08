@@ -178,6 +178,22 @@ call jurortwo "$court" Reveal -args 1 -args 2 -args "$reason" -args "$salt"
 printf 'Waiting for finalization.\n'
 wait_until "$reveal_end"
 call challenger "$markets" FinalizeJury -args 1
+sed -n 's/^EVENTS:[[:space:]]*//p' <<<"$receipt" | python3 -c '
+import json, sys
+
+challenger, juror_one, juror_two = sys.argv[1:]
+expected = sorted([(challenger, 1_000_000), (juror_one, 500_000), (juror_two, 500_000)])
+transfers = sorted(
+    (event["to"], coin["amount"])
+    for event in json.load(sys.stdin)
+    if "from" in event and "to" in event
+    for coin in event["coins"]
+    if coin["denom"] == "ugnot"
+)
+if transfers != expected:
+    raise SystemExit(f"Unexpected bond transfers: {transfers}; expected {expected}")
+print("Verified the bond return for the challenger and both juror payouts.")
+' "${addresses[challenger]}" "${addresses[jurorone]}" "${addresses[jurortwo]}"
 call challenger "$markets" Redeem -args 1
 [[ "$(returned_amount)" == "$no_shares" ]]
 call creator "$markets" Redeem -args 1

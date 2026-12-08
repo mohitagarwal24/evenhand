@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Trade YES or NO on Gno.land. Evenhand fixes market rules at opening and publishes jury votes and reasons on-chain.">
+  <meta name="description" content="Prediction markets on Gno.land with fixed settlement rules and public jury votes and reasons.">
   <meta name="theme-color" content="#0d1018">
   <title>Evenhand · Prediction markets on Gno.land</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="court.css">
+  <script type="module" src="markets.mjs"></script>
   <script type="module" src="court-motion.mjs"></script>
   <script type="module" src="main.mjs"></script>
 </head>
@@ -19,8 +20,8 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="./" aria-label="Evenhand home"><span class="brand-mark" aria-hidden="true"></span>evenhand</a>
-      <nav aria-label="Main navigation"><a href="#markets">Markets</a><a href="#case">Court</a><a href="#curve">Pricing</a></nav>
-      <a class="masthead-link" href="deck.html">Presentation <span aria-hidden="true">↗</span></a>
+      <nav aria-label="Main navigation"><a href="#markets">Market board</a><a href="#case">Court</a><a href="#curve">Pricing</a></nav>
+      <a class="masthead-link" href="https://github.com/mohitagarwal24/evenhand">View source <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -28,17 +29,17 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <p class="network"><span aria-hidden="true"></span>Gno.land testnet</p>
+          <p class="network" data-realm-network>Gno.land testnet</p>
           <h1 id="title">Prediction markets.<br><span>Public rulings.</span></h1>
-          <p class="intro">Trade YES or NO. If a result is challenged, addresses that held shares sit out. The court publishes each vote and reason.</p>
+          <p class="intro">Trade YES or NO under fixed settlement rules. When a result is disputed, addresses that held shares sit out. The court publishes each revealed vote and reason.</p>
           <div class="hero-actions">
-            <a class="button" href="#markets">Browse markets <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="#case">See a dispute <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#markets" data-realm-link="markets">Open Markets<span class="link-arrow" aria-hidden="true"><span>↓</span><span>↗</span></span></a>
+            <a class="button secondary-button" href="#case" data-realm-link="court">Open Court<span class="link-arrow" aria-hidden="true"><span>↓</span><span>↗</span></span></a>
           </div>
         </div>
         <figure class="probability-instrument">
           <figcaption>
-            <span class="instrument-key">Price model</span>
+            <span class="instrument-key">pm-AMM price model</span>
             <div class="price-readout">
               <label for="hero-probability">YES probability</label>
               <output for="hero-probability" id="hero-probability-label">65%</output>
@@ -55,13 +56,13 @@
       <div class="hero-handoff" aria-hidden="true"><span></span><span></span></div>
     </section>
 
-    <section class="wrap market-section" id="markets" aria-labelledby="market-title">
+    <section class="wrap market-section" id="markets" aria-labelledby="market-title" data-state="sample">
       <div class="section-heading">
         <h2 id="market-title">Markets</h2>
         <p id="live-status" class="data-label" role="status">Sample data</p>
       </div>
       <div class="market-rule" aria-hidden="true"></div>
-      <table aria-labelledby="market-title" aria-describedby="market-note">
+      <table id="market-table" aria-labelledby="market-title" aria-describedby="market-note">
         <thead>
           <tr><th scope="col">Market</th><th scope="col">Settlement</th><th scope="col">Status</th><th scope="col">Price / result</th></tr>
         </thead>
@@ -80,14 +81,27 @@
           </tr>
         </tbody>
       </table>
-      <p class="section-note" id="market-note" hidden></p>
+      <p class="section-note" id="market-note">Illustrative prices and outcomes.</p>
+      <div class="market-message" id="market-loading" hidden>
+        <p>Checking the realm for markets…</p>
+      </div>
+      <div class="market-message" id="market-empty" hidden>
+        <div>
+          <h3>No markets have opened yet.</h3>
+          <p>See how a challenged outcome reaches a ruling in the example below.</p>
+        </div>
+        <a class="text-link" href="#case">Walk through a dispute <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
 
     <section class="court" id="case" aria-labelledby="case-title">
       <div class="wrap court-layout">
         <div class="court-copy">
           <h2 id="case-title">Dispute settlement</h2>
-          <p>A challenger posts a matching bond to send the outcome to the court. Jurors must have registered before the market opened.</p>
+          <div>
+            <p>A challenger posts a matching bond to send the outcome to the court. Jurors must have registered before the market opened.</p>
+            <a class="text-link" href="#case" data-realm-link="court" hidden>View the court realm <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="court-runway">
           <div class="case-file court-scene">
@@ -174,8 +188,8 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <nav aria-label="Footer">
-        <a href="#markets">Markets</a>
-        <a href="deck.html">Presentation <span aria-hidden="true">↗</span></a>
+        <a href="deck.html">Presentation</a>
+        <a href="https://github.com/mohitagarwal24/evenhand">Source <span aria-hidden="true">↗</span></a>
         <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
       </nav>
       <a class="footer-wordmark" href="./" aria-label="Evenhand home">evenhand</a>
