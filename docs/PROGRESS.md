@@ -2,7 +2,7 @@
 
 ## Current stage
 
-The Gno contracts have passed both signed settlement paths on a local chain. The browser site has a market board, an interactive curve comparison, a court walkthrough, and scroll-linked motion. The source is public. The five intended `v1` paths are available on Onyx. Fund the `evenhand-onyx` signing key with testnet GNOT, then sign the package submissions and check GPAS activation. [Public repository](https://github.com/mohitagarwal24/evenhand)
+The Gno contracts have passed both signed settlement paths on a local chain. The browser site has a market board, an interactive curve comparison, a court walkthrough, and scroll-linked motion. The source is public. Onyx credited the `evenhand-onyx` signing address, and all five `v1` paths were available at preflight. The next step is to sign the package submissions and check GPAS activation. [Public repository](https://github.com/mohitagarwal24/evenhand)
 
 ## Verified work
 
@@ -13,7 +13,7 @@ The Gno contracts have passed both signed settlement paths on a local chain. The
 | Jury market | Signed local proposal and dispute, recusal after the trader sold every share, eligible reveals, a NO ruling, and the challenger's winning redemption passed. The former holder received zero. The contract suite checks bond refunds when quorum is missed. |
 | Market board | Earlier browser checks exercised live local RPC, populated results, an empty realm, fallback labels and the gnoweb links. |
 | Scroll motion | Offline Chrome verified the market rule and canvas traces in both scroll directions, the one-time court entry, keyboard use, reduced motion, and static content with JavaScript disabled. Layout checked at 320, 390, 768, 1024 and 1440 px. |
-| Deployment | The intended `evenhand-onyx` `v1` release passed namespaced tests and lint. Funding, signing, GPAS activation, and live wallet verification are pending. |
+| Deployment | The funded `evenhand-onyx` `v1` release passed namespaced tests and lint. Signing, GPAS activation, and live wallet verification are pending. |
 
 The signed run's [gas measurements](gas.md) are local observations. Collect Onyx measurements after activation.
 
