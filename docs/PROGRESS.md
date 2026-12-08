@@ -2,7 +2,7 @@
 
 ## Current stage
 
-All five `v1` packages are active on Onyx and match the public runtime source after the namespace rewrite. Both signed demo markets settled on Onyx. The former holder's ballot was rejected, both eligible jurors revealed, and the ruling paid the winning NO holder. Verify the published recording and submit the DoraHacks entry. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Jury case](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1)
+All five `v1` packages are active on Onyx and match the public runtime source after the namespace rewrite. Both signed demo markets settled on Onyx. The former holder's ballot was rejected, both eligible jurors revealed, and the ruling paid the winning NO holder. The recording and submission materials are public. The DoraHacks entry still needs submission. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Jury case](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) · [Demo video](https://mohitagarwal24.github.io/evenhand/demo.html)
 
 ## Verified work
 
@@ -26,6 +26,7 @@ The [gas measurements](gas.md) distinguish signed local lifecycle calls from Ony
 - Verified the former holder sold all 974,763 YES shares and had zero shares when the court rejected the ballot. The court published two NO votes with reasons. Verified the three bond transfers and the winning NO redemption against the public transaction receipts. [Signed Onyx evidence](demo.md#signed-onyx-evidence)
 - Added a regression test for a decisive INVALID ruling. It checks the challenger bond return, the majority's share of the proposer bond, and the division remainder. All five Gno modules passed tests and lint.
 - Recorded a 1:54 captioned walkthrough from the public Onyx pages and the verified receipts. Added the demo page, linked the homepage and presentations to the settled records, and added short submission copy to the demo checklist.
+- Published the recording on GitHub Pages. In a signed-out browser, the market board returned both settled rows. Verified video playback and seeking on mobile and desktop. The hosted MP4 matched the source file byte for byte.
 
 ### December 8 Onyx activation and review
 
