@@ -40,8 +40,9 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 
 - [x] Build the market board, sample-data labels, court walkthrough, and interactive pricing comparison.
 - [x] Finish the scroll-motion pass and verify desktop, mobile, keyboard controls and reduced motion.
-- [ ] Connect the published site to the deployed realm and verify the links and unavailable-data behavior.
-- [ ] Refresh the presentation and README with actual Onyx links and the final transaction sequence.
+- [x] Connect the published site to the deployed realm and verify the links and unavailable-data behavior. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
+- [x] Refresh the presentation and README with actual Onyx links.
+- [ ] Add the final Onyx walkthrough and transaction links to the presentation and README after the signed run.
 
 ### 3. Deploy the contracts to Onyx
 

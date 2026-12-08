@@ -26,6 +26,7 @@ The [gas measurements](gas.md) distinguish signed local lifecycle calls from Ony
 - The contract review confirmed local tests and lint. It identified the need to document bond treatment for a decisive INVALID ruling and wait for a later block timestamp after juror registration. Both are now in the release documentation.
 - Extended the signed local rehearsal to check each bond recipient against the finalization receipt. Both settlements, the former holder's recusal, bond transfers, exact redemptions and the public Render results passed.
 - Refined the website and connected the board to the Onyx `v1` realm. Chrome verified the actual empty realm response, marked sample and fallback states, six viewport widths, keyboard controls, and reduced motion. The 10-page PDF deck now links to both realms.
+- Published the website and browser presentation on GitHub Pages. Verified the hosted pages and live Onyx board on desktop and mobile in a signed-out browser. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
 
 ### December 8 release review
 

@@ -4,6 +4,8 @@ Evenhand is a settlement layer for prediction markets on Gno.land. A market comm
 
 **Status** · `v1` is live on the Onyx testnet. Both settlement paths have been exercised on a signed local chain. The signed Onyx walkthrough is pending. [Open Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Open Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
 
+Explore the market board, pricing model, and example dispute. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
+
 ## Run locally
 
 Use [Gno v1.8.1](https://github.com/gnolang/gno/releases/tag/v1.8.1), Python 3, Bash and curl. Put `gno`, `gnodev` and `gnokey` on your PATH.

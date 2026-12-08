@@ -24,3 +24,7 @@ Use the calls in [the local smoke script](../scripts/smoke-local.sh) as a refere
 - Spend the center of the demo on the trader recusal, the jurors' published reasons and payouts.
 - Finish with the versioned import paths and the liquidity explainer.
 - Verify that the public repository, deployed realm, README and demo video open in a signed-out browser. Submit those links and a short project description on DoraHacks.
+
+## Update the public website
+
+GitHub Pages serves `web/` from the `gh-pages` branch. After committing changes to `web/` on `main`, run `git subtree push --prefix=web origin gh-pages`. Check the public board, both realm links, and the presentation after the Pages build completes. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
