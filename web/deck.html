@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evenhand presentation</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .deck { max-width: 1100px; margin: 2rem auto; }
+    .slide { min-height: 70vh; padding: 8%; border: 1px solid var(--line); background: var(--sheet); display: grid; align-content: center; margin-block: 1rem; }
+    .slide h1 { font-size: clamp(3.6rem, 9vw, 7rem); }
+    .slide p:not(.eyebrow), .slide li { font-size: clamp(1rem, 2.2vw, 1.5rem); max-width: 39rem; }
+    .slide h1 + p { margin-top: 1.5rem; }
+    .slide .eyebrow { margin-bottom: .9rem; }
+    .slide[hidden] { display: none; }
+    .deck-nav { display: flex; gap: .8rem; align-items: center; }
+    .deck-nav button { border: 1px solid var(--line); padding: .5rem .8rem; font: inherit; background: var(--sheet); color: var(--ink); }
+    .deck-nav button:enabled { cursor: pointer; }
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      header, .deck-nav { display: none !important; }
+      .deck { width: 100%; max-width: none; margin: 0; }
+      .slide, .slide[hidden] { min-height: 100vh; margin: 0; display: grid; break-after: page; border: 0; }
+      .slide:last-child { break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap masthead"><a class="brand" href="index.html">◐ evenhand</a><span class="mono">PROJECT PRESENTATION</span></header>
+  <main class="wrap deck">
+    <section class="slide"><p class="eyebrow">Evenhand</p><h1>Who settles<br><em>the bet?</em></h1><p>Prediction markets with fixed settlement rules and public jury reasons.</p></section>
+    <section class="slide"><p class="eyebrow">The problem</p><h2>Users need to know who can settle a dispute.</h2><p>Rule changes and undisclosed conflicts make it harder for traders to trust an outcome.</p></section>
+    <section class="slide"><p class="eyebrow">The market</p><h2>Set the terms before the first trade.</h2><p>The question, market parameters and settlement windows are committed at creation. Inspect the rules hash and realm source.</p></section>
+    <section class="slide"><p class="eyebrow">The court</p><h2>A trader's address is ineligible.</h2><p>The court checks historical positions. Eligible jurors commit, reveal and publish a reason with every vote.</p></section>
+    <section class="slide"><p class="eyebrow">The fact route</p><h2>Let chain state answer observable questions.</h2><p>An observation of a qualifying block height before close settles YES. If the window ends without one, the market settles NO.</p></section>
+    <section class="slide"><p class="eyebrow">Pricing</p><h2>A Gaussian curve for binary odds.</h2><p>The pm-AMM models arbitrage loss across odds. Integer complete sets govern solvency and redemption.</p></section>
+    <section class="slide"><p class="eyebrow">Reuse</p><h2>Other realms can use the court.</h2><p>Reuse the pricing, ledger or jury package. A realm can open a case with its own conflict set and eligibility cutoff.</p></section>
+    <section class="slide"><p class="eyebrow">Local rehearsal</p><h2>Two markets, two settlement routes.</h2><p>Signed local transactions verified fact settlement, a trader's rejected vote, a NO ruling and redemption. A sample buy used about 14M gas.</p></section>
+    <section class="slide"><p class="eyebrow">Testnet release</p><h2>Rehearse, activate, then record.</h2><p>Run the signed flow on Onyx, publish the transaction links, and demonstrate the same trace from the public realm.</p></section>
+    <section class="slide"><p class="eyebrow">Integration</p><h2>Start with one real adopter.</h2><p>Use the reusable court in another realm and validate the settlement and custody design before mainnet.</p></section>
+    <nav class="deck-nav" aria-label="Slides" hidden><button type="button" id="prev">← Previous</button><output id="slide-index" aria-live="polite"></output><button type="button" id="next">Next →</button></nav>
+  </main>
+  <script type="module">
+    const slides = [...document.querySelectorAll(".slide")];
+    const prev = document.querySelector("#prev");
+    const next = document.querySelector("#next");
+    const progress = document.querySelector("#slide-index");
+    let index = 0;
+    function show(i) {
+      index = Math.min(slides.length - 1, Math.max(0, i));
+      slides.forEach((slide, n) => { slide.hidden = n !== index; });
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      progress.value = `${index + 1} / ${slides.length}`;
+    }
+    prev.onclick = () => show(index - 1);
+    next.onclick = () => show(index + 1);
+    addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") show(index - 1);
+      if (event.key === "ArrowRight") show(index + 1);
+    });
+    document.querySelector(".deck-nav").hidden = false;
+    show(0);
+  </script>
+</body>
+</html>

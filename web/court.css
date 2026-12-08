@@ -1,0 +1,207 @@
+.court-layout {
+  display: block;
+}
+
+.court-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(24px, 3.5vw, 45px);
+}
+
+.court-copy p {
+  margin-top: 0;
+  max-width: 48ch;
+}
+
+.court-scene {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  padding: 0;
+}
+
+.court-story {
+  background: var(--blue);
+  padding: clamp(24px, 4vw, 55px);
+  min-width: 0;
+  min-height: 420px;
+}
+
+.court-story .data-label, .court-story .case-status, .court-story summary::after, .court-story details p {
+  color: #edf0ff;
+}
+
+.court-story .recused {
+  color: var(--green);
+}
+
+.court-story h3 {
+  max-width: 18ch;
+  margin: 12px 0 24px;
+  font-size: clamp(1.85rem, 3.45vw, 3.4rem);
+  line-height: 1;
+}
+
+.court-story details, .court-story details:last-child {
+  border-color: #aeb9fa;
+}
+
+.court-story summary:focus-visible {
+  outline-offset: 3px;
+}
+
+.court-evidence {
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vw, 60px);
+  background-color: #171b2c;
+  background-image: radial-gradient(circle, #616b89 1px, transparent 1.15px);
+  background-size: 28px 28px;
+}
+
+.evidence-sheet {
+  position: relative;
+  width: min(100%, 472px);
+  color: var(--ink);
+  background: #f5f6ff;
+  border-top: 6px solid var(--green);
+  box-shadow: 9px 9px #111321;
+}
+
+.evidence-panel {
+  display: none;
+  align-content: center;
+  gap: clamp(18px, 2.5vw, 33px);
+  min-width: 0;
+  min-height: clamp(145px, 19vw, 254px);
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.evidence-recusal,
+.court-scene:has(.court-rules[open]) .evidence-rules,
+.court-scene:has(.court-ruling[open]) .evidence-ruling {
+  display: grid;
+}
+
+.court-scene:has(.court-rules[open], .court-ruling[open]) .evidence-recusal {
+  display: none;
+}
+
+.evidence-caption {
+  color: var(--muted);
+  font: 500 .78rem/1.3 var(--mono);
+}
+
+.evidence-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.evidence-path.two-stops {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.evidence-stop {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding: clamp(6px, 1vw, 13px);
+  border: 1px solid #aab6db;
+  background: var(--white);
+}
+
+.evidence-stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 4px);
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--blue);
+  border-right: 1px solid var(--blue);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.evidence-stop strong {
+  font: 500 clamp(1rem, 2.8vw, 2.3rem)/1 var(--mono);
+  letter-spacing: -.07em;
+}
+
+.evidence-stop span {
+  color: var(--muted);
+  font: 400 clamp(.61rem, .88vw, .78rem)/1.3 var(--mono);
+}
+
+.evidence-outcome {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+.evidence-outcome strong {
+  color: var(--green);
+}
+
+.evidence-outcome span {
+  color: var(--white);
+}
+
+.evidence-tally {
+  display: grid;
+  gap: 17px;
+}
+
+.evidence-tally > div {
+  display: grid;
+  grid-template-columns: 3ch 1fr 1ch;
+  align-items: center;
+  gap: clamp(10px, 2vw, 25px);
+  font: 500 1rem/1.3 var(--mono);
+}
+
+.tally-track {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 13px;
+  gap: 3px;
+  background: #e0e5f6;
+}
+
+.tally-track i {
+  background: var(--blue);
+}
+
+@media (max-width: 760px) {
+  .court-scene { grid-template-columns: 1fr; }
+  .court-story { min-height: 0; }
+  .court-evidence { min-height: 240px; }
+}
+
+@media (min-width: 1000px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+  .court-runway.is-staged::after {
+    content: "";
+    display: block;
+    height: clamp(580px, 90vh, 900px);
+  }
+
+  .court-runway.is-staged .court-scene {
+    position: sticky;
+    top: clamp(32px, 7vh, 80px);
+  }
+
+  .court-runway.is-staged .court-story {
+    min-height: clamp(480px, 55vh, 575px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .evidence-panel { animation: evidence-arrival 260ms cubic-bezier(.2, .75, .3, 1) both; }
+  @keyframes evidence-arrival {
+    from { opacity: .77; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
