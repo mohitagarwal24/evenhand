@@ -2,9 +2,9 @@
 
 Evenhand is a settlement layer for prediction markets on Gno.land. A market commits to its rules when it opens. A disputed outcome goes to jurors who registered before that market existed. The court uses the market's address history to recuse everyone who has held a position, as well as the creator, proposer and challenger. The ruling and the reasons are public.
 
-**Status** · `v1` is live on the Onyx testnet. Both settlement paths have been exercised on a signed local chain. The signed Onyx walkthrough is pending. [Open Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Open Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
+**Status** · `v1` is live on the Onyx testnet. Two signed demo markets settled on-chain. A former holder sold every YES share and remained ineligible to decide the dispute. Two eligible jurors revealed their reasons, and the ruling paid the winning NO holder. [Open Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Read the court ruling](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1)
 
-Explore the market board, pricing model, and example dispute. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
+Explore the market board and pricing model, or follow the signed settlement walkthrough. [Evenhand website](https://mohitagarwal24.github.io/evenhand/) · [Watch the demo](https://mohitagarwal24.github.io/evenhand/demo.html)
 
 ## Run locally
 

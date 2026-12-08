@@ -3,6 +3,9 @@ const onyx = {
   realm: "gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1",
   app: "https://onyx.testnets.gno.land",
   rpc: "https://rpc.onyx.testnets.gno.land",
+  factMarketId: 1,
+  juryMarketId: 2,
+  demoCaseId: 1,
 };
 const gnodev = {
   network: "Local gnodev",
@@ -22,6 +25,11 @@ if (deployment.valid) {
   const courtPath = marketPath.replace(/\/markets(\/[^/]+)?$/, "/court$1");
   deployment.markets = `${deployment.app}${marketPath}`;
   if (courtPath !== marketPath) deployment.court = `${deployment.app}${courtPath}`;
+  if (selected === onyx && realm === onyx.realm) {
+    deployment.demoFact = `${deployment.markets}:m/${onyx.factMarketId}`;
+    deployment.demoJury = `${deployment.markets}:m/${onyx.juryMarketId}`;
+    deployment.demoCase = `${deployment.court}:case/${onyx.demoCaseId}`;
+  }
 }
 
 for (const link of document.querySelectorAll("[data-realm-link]")) {

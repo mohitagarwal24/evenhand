@@ -17,6 +17,8 @@ The masthead links to the market board, court walkthrough, pricing chart and pub
 
 The market board names the data source and links realm rows to gnoweb. Loading and confirmed empty responses use a message panel. Sample rows appear in the static page and in a labeled fallback after an unavailable or invalid response. A row marked **Demo** is a realm record with its demo flag set. The court walkthrough uses native expandable rows paired with an evidence diagram for the selected stage. The hero and liquidity controls share the selected probability. The chart controls and legend expose values as text.
 
+The demo page embeds the captioned recording and links to its two markets and court ruling. `web/realms.mjs` supplies those evidence links for the published Onyx deployment. The homepage court walkthrough links to the actual case when that deployment is selected.
+
 ## Reference decisions
 
 The complete 223-frame sequence was reviewed in order. Frames 001–009 establish the dark mark field and the spreading markers at a section boundary. Frames 010–034 hold a split layout steady while copy and illustration advance, then release it into the page. Evenhand uses that pattern for rules, recusal and the tally. Frames 055–062 show the change from a dark market-stat section to light reading content and back. The final wordmark and cobalt surface recur in the last frames of each page. Hard cuts in the capture are page changes. The source frames and private playback viewer live at `design/references/deepbook/` in the development workspace. [DeepBook on Awwwards](https://www.awwwards.com/sites/deepbook).

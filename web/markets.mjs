@@ -37,7 +37,8 @@ function marketRow(record) {
   const row = document.createElement("tr");
   const title = document.createElement("th");
   title.scope = "row";
-  const link = node("a", record.question);
+  const question = record.demo === true ? record.question.replace(/^\[DEMO\] /, "") : record.question;
+  const link = node("a", question);
   link.href = `${deployment.markets}:m/${record.id}`;
   title.append(link);
   const state = node("td", record.phase, "market-state");

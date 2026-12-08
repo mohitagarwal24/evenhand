@@ -2,22 +2,30 @@
 
 ## Current stage
 
-All five `v1` packages are active on Onyx and match the public source after the namespace rewrite. Both signed settlement paths passed locally. Onyx currently has zero markets and zero court cases. The next chain milestone is to seed and settle a fact market and a disputed jury market with testnet wallets. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Onyx Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
+All five `v1` packages are active on Onyx and match the public runtime source after the namespace rewrite. Both signed demo markets settled on Onyx. The former holder's ballot was rejected, both eligible jurors revealed, and the ruling paid the winning NO holder. Verify the published recording and submit the DoraHacks entry. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Jury case](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1)
 
 ## Verified work
 
 | Area | Evidence |
 | --- | --- |
 | Contracts | Gno tests and lint passed across the five modules. The rewritten, versioned release also passed its tests. |
-| Fact market | Signed local trades, observation of a Gno chain fact, YES settlement and redemption passed. |
-| Jury market | Signed local proposal and dispute, recusal after the trader sold every share, eligible reveals, a NO ruling, and the challenger's winning redemption passed. The former holder received zero. The contract suite checks bond refunds when quorum is missed. |
+| Fact market | Onyx accepted a signed trade and height observation, settled YES, and paid 196,777 ugnot to the winner. |
+| Jury market | Onyx rejected the former holder's ballot during simulation. The signed NO ruling returned the challenger bond, paid both jurors, and paid the challenger 974,110 ugnot for winning shares. The former holder received zero. |
 | Market board | Earlier browser checks exercised live local RPC, populated results, an empty realm, fallback labels and the gnoweb links. |
 | Scroll motion | Offline Chrome verified the market rule and canvas traces in both scroll directions, the one-time court entry, keyboard use, reduced motion, and static content with JavaScript disabled. Layout checked at 320, 390, 768, 1024 and 1440 px. |
-| Deployment | The `v1` release is active on Onyx. All 12 non-test Gno source files match. Both realm pages render and their JSON queries return empty results. A signed Onyx wallet trade and settlement walkthrough are pending. |
+| Deployment | The `v1` release is active on Onyx. All 12 non-test Gno source files match. The public realm pages and JSON show both settled markets and the published court ruling. |
 
-The [gas measurements](gas.md) distinguish signed local lifecycle calls from Onyx deployment receipts and initial realm storage. Signed Onyx lifecycle measurements are still pending.
+The [gas measurements](gas.md) distinguish signed local lifecycle calls from Onyx deployment receipts, initial realm storage, and signed Onyx lifecycle calls.
 
 ## Development log
+
+### December 8 signed Onyx walkthrough
+
+- Set up isolated, faucet-funded testnet demo signers. Registered the trader and two jurors before the jury market opened.
+- Settled the block-height market YES and verified that the winning wallet redeemed 196,777 ugnot. [Fact market](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/1)
+- Verified the former holder sold all 974,763 YES shares and had zero shares when the court rejected the ballot. The court published two NO votes with reasons. Verified the three bond transfers and the winning NO redemption against the public transaction receipts. [Signed Onyx evidence](demo.md#signed-onyx-evidence)
+- Added a regression test for a decisive INVALID ruling. It checks the challenger bond return, the majority's share of the proposer bond, and the division remainder. All five Gno modules passed tests and lint.
+- Recorded a 1:54 captioned walkthrough from the public Onyx pages and the verified receipts. Added the demo page, linked the homepage and presentations to the settled records, and added short submission copy to the demo checklist.
 
 ### December 8 Onyx activation and review
 

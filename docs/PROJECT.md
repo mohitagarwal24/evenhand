@@ -42,20 +42,20 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 - [x] Finish the scroll-motion pass and verify desktop, mobile, keyboard controls and reduced motion.
 - [x] Connect the published site to the deployed realm and verify the links and unavailable-data behavior. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
 - [x] Refresh the presentation and README with actual Onyx links.
-- [ ] Add the final Onyx walkthrough and transaction links to the presentation and README after the signed run.
+- [x] Add the final Onyx walkthrough and transaction links to the presentation and README. [Demo evidence](demo.md)
 
 ### 3. Deploy the contracts to Onyx
 
 - [x] Select a funded signing key, a deployment address and a fresh version path. Generate a namespaced release copy and run `./scripts/deploy-onyx.sh --verify KEY VERSION`.
 - [x] Publish `pmamm`, `shares`, `jury`, `court` and `markets` in dependency order and verify that all five packages are active on-chain.
 - [x] Confirm the public Render pages and JSON from a fresh client. The initial deployment has zero markets and zero court cases.
-- [ ] Check transaction gas and storage on Onyx and place a wallet trade during demo seeding.
-- [ ] Register labeled demo jurors first, seed a fact and a jury market, and verify settlement, recusal, ruling, bond payouts and redemption in the deployed environment. Follow the [deployment and demo checklist](demo.md).
+- [x] Check transaction gas and storage on Onyx and place a wallet trade during demo seeding. [Onyx measurements](gas.md)
+- [x] Register labeled demo jurors first, seed a fact and a jury market, and verify settlement, recusal, ruling, bond payouts and redemption in the deployed environment. [Demo evidence](demo.md)
 
 ### 4. Assemble the submission
 
 - [x] Publish the source repository and verify a fresh clone. [Evenhand on GitHub](https://github.com/mohitagarwal24/evenhand)
-- [ ] Record the working Onyx demo. Show the fact path, the trader's rejected ballot, the court's reasons and the resulting payouts.
+- [x] Record the working Onyx demo. Show the fact path, the trader's rejected ballot, the court's reasons and the resulting payouts. [Captioned walkthrough](https://mohitagarwal24.github.io/evenhand/demo.html)
 - [ ] Verify the live realm, public source, README, working video and short description from a signed-out client.
 - [ ] Submit to DoraHacks under Evenhand. Use the verified links for the release announcement. [Gnome Tavern](https://dorahacks.io/hackathon/gnome-tavern)
 

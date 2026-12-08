@@ -11,6 +11,8 @@ import (
 	"gno.land/p/evenhand/shares"
 	"gno.land/p/nt/testutils/v0"
 	"gno.land/p/nt/uassert/v0"
+	"gno.land/r/evenhand/court"
+	"gno.land/r/sys/users"
 )
 
 func setPayment(amount int64) {
@@ -150,5 +152,59 @@ func TestDisputeWithoutQuorumRefundsBothBonds(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(creator))
 	if Redeem(cross(cur), id) != funding {
 		t.Fatal("the creator could not redeem collateral after a quorum miss")
+	}
+}
+
+func TestDecisiveInvalidReturnsChallengerBond(cur realm, t *testing.T) {
+	creator := testutils.TestAddress("invalid-creator")
+	challenger := testutils.TestAddress("invalid-challenger")
+	jurors := []address{testutils.TestAddress("invalid-juror-one"), testutils.TestAddress("invalid-juror-two")}
+	const bond int64 = 100_001
+	const reason = "The record is insufficient."
+	const salt = "f91e1c27419ba8ca0c59ba398801901b"
+
+	for i, name := range []string{"invalidjurorone", "invalidjurortwo"} {
+		testing.SetRealm(testing.NewCodeRealm("gno.land/r/sys/users/init"))
+		if err := users.RegisterUser(cross(cur), name, jurors[i]); err != nil {
+			t.Fatal(err)
+		}
+		testing.SetRealm(testing.NewUserRealm(jurors[i]))
+		stake := chain.Coins{{"ugnot", court.JurorStake}}
+		testing.IssueCoins(chain.PackageAddress(courtPath), stake)
+		testing.SetOriginSend(stake)
+		court.Register(cross(cur))
+	}
+	testing.SkipHeights(1)
+	testing.SetRealm(testing.NewUserRealm(creator))
+	setPayment(2_000_000)
+	id := CreateJuryMarket(cross(cur), "Did the result qualify?", "An insufficient record is invalid.",
+		time.Now().Unix()+60, 5000, 60, 60, 60, 60, 2, bond)
+	testing.SkipHeights(12)
+	testing.SetRealm(testing.NewUserRealm(creator))
+	setPayment(bond)
+	Propose(cross(cur), id, shares.ResYes, "The initial report supported YES.")
+	testing.SetRealm(testing.NewUserRealm(challenger))
+	setPayment(bond)
+	Dispute(cross(cur), id)
+	caseID := get(id).caseID
+	setPayment(0)
+	for _, juror := range jurors {
+		testing.SetRealm(testing.NewUserRealm(juror))
+		hash := court.CommitHashFor(caseID, juror, shares.ResInvalid, reason, salt)
+		court.Commit(cross(cur), caseID, hash)
+	}
+	testing.SkipHeights(12)
+	for _, juror := range jurors {
+		testing.SetRealm(testing.NewUserRealm(juror))
+		court.Reveal(cross(cur), caseID, shares.ResInvalid, reason, salt)
+	}
+	testing.SkipHeights(12)
+	testing.SetRealm(testing.NewUserRealm(challenger))
+	FinalizeJury(cross(cur), id)
+	bank := banker.NewReadonlyBanker()
+	if get(id).result != shares.ResInvalid || bank.GetCoin(creator, "ugnot") != 0 ||
+		bank.GetCoin(challenger, "ugnot") != bond+1 ||
+		bank.GetCoin(jurors[0], "ugnot") != bond/2 || bank.GetCoin(jurors[1], "ugnot") != bond/2 {
+		t.Fatal("a decisive INVALID must reward the challenger and the majority")
 	}
 }

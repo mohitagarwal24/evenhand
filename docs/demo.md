@@ -1,6 +1,19 @@
 # Release and demo checklist
 
-All five `v1` packages are live. The signed local rehearsal covers both settlement paths. The Onyx deployment is ready for its first demo markets and public court case. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Onyx Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
+All five `v1` packages are live. The signed Onyx walkthrough settled a block-height market and a challenged jury market. All accounts in this walkthrough used faucet-funded testnet tokens. [Watch the demo](https://mohitagarwal24.github.io/evenhand/demo.html) · [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Onyx Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
+
+## Signed Onyx evidence
+
+| Step | Verified result | Public evidence |
+| --- | --- | --- |
+| Height observation | The chain reached block 1,718,397. A signed observation before close settled the market YES. The buyer redeemed 196,777 ugnot. | [Fact market](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/1) · [Observation receipt](https://rpc.onyx.testnets.gno.land/tx?hash=0x0EF0994D2CF219432982743D374ECF0CD3F2192B97AA34A9411AE7DB4D95A176) · [Redemption receipt](https://rpc.onyx.testnets.gno.land/tx?hash=0x67334456DDF0B1459A67EC3EAAF393B6968A4ADC0C431A9E8031780957E6A381) |
+| Full exit and recusal | The trader sold all 974,763 YES shares. A state query returned zero shares, and Onyx rejected the ballot during transaction simulation with `conflicted`. | [Full sale receipt](https://rpc.onyx.testnets.gno.land/tx?hash=0xF5D3EE76943E21EE51E43D42FEE36A15769E446661061AED6409B14DEB07E01D) · [Court case and recusal list](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) |
+| Ruling and bond transfers | Two eligible jurors revealed NO with reasons. The challenger recovered 1,000,000 ugnot. Each juror received 500,000 ugnot from the proposer bond. | [Court ruling](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) · [Finalization receipt](https://rpc.onyx.testnets.gno.land/tx?hash=0x28AC8BA18EF41C7317B55D5F689FC5E93CC113FCA777460BADA3EC94EB21CF07) |
+| Winning redemption | The challenger redeemed 974,110 ugnot from the winning NO position. The former holder received zero. | [Jury market](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/2) · [Winning redemption receipt](https://rpc.onyx.testnets.gno.land/tx?hash=0x3D9758522086587A9E77FB1217D768BDCBF8D18BEEF94B6CBB079D901017ADD5) · [Former holder receipt](https://rpc.onyx.testnets.gno.land/tx?hash=0x8C792777D1EDE7A06B05C3BCD68E22E17782EACF20A6F3CA22AB1D9D2D8BA698) |
+
+## DoraHacks short description
+
+Evenhand is a prediction market on Gno.land with rules fixed at opening. A wallet that ever held shares in a disputed market sits out, even after selling every share. Eligible jurors seal their votes and publish their reasons when they reveal. The Onyx demo shows the rejected ballot, the public ruling and the payouts.
 
 ## Prepare the Onyx deployment
 

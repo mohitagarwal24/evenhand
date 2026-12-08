@@ -93,6 +93,7 @@ h2 { font-size: clamp(2.25rem, 4.55vw, 4.7rem); line-height: .98; letter-spacing
 .link-arrow > :last-child, [data-resolved] .link-arrow > :first-child { display: none; }
 [data-resolved] .link-arrow > :last-child { display: inline; }
 .text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-weight: 600; font-size: .875rem; }
+.hero-demo { min-height: 48px; padding-inline: 8px; color: #dce4ff; }
 
 .probability-instrument {
   min-width: 0;
@@ -195,6 +196,12 @@ tbody a:hover { color: var(--blue); }
 .footer-wordmark { display: block; width: fit-content; margin-top: clamp(13px, 3.4vw, 45px); font-size: clamp(3.85rem, 15vw, 15rem); line-height: .82; font-weight: 600; letter-spacing: -.091em; text-decoration: none; }
 .footer .footer-wordmark:hover { text-decoration: none; color: var(--green); }
 .footer nav a:hover { text-decoration: underline; }
+
+.demo-page { padding-block: clamp(36px, 7vw, 85px); }
+.demo-page h1 { font-size: clamp(2.8rem, 6vw, 5.7rem); }
+.demo-page .demo-summary { margin-top: 16px; color: var(--muted); max-width: 68ch; }
+.demo-player { display: block; width: 100%; aspect-ratio: 8 / 5; max-height: 70svh; margin-top: 28px; background: var(--night); }
+.demo-links { display: flex; flex-wrap: wrap; gap: 12px 25px; margin-top: 20px; }
 
 @media (max-width: 980px) {
   .hero-layout { gap: 28px; }
