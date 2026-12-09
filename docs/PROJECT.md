@@ -51,6 +51,7 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 - [x] Select a funded signing key, a deployment address and a fresh version path. Generate a namespaced release copy and run `./scripts/deploy-onyx.sh --verify KEY VERSION`.
 - [x] Publish `pmamm`, `shares`, `jury`, `court` and `markets` in dependency order and verify that all five packages are active on-chain.
 - [x] Confirm the public Render pages and JSON from a fresh client. The initial deployment has zero markets and zero court cases.
+- [x] Confirm the five active packages match the versioned source through the wallet-free deployment check. [Verification command](../README.md#verify-the-public-release)
 - [x] Check transaction gas and storage on Onyx and place a wallet trade during demo seeding. [Onyx measurements](gas.md)
 - [x] Register labeled demo jurors first, seed a fact and a jury market, and verify settlement, recusal, ruling, bond payouts and redemption in the deployed environment. [Demo evidence](demo.md)
 

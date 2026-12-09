@@ -15,12 +15,25 @@ All five `v1` packages are live. The signed Onyx walkthrough settled a block-hei
 
 Evenhand is a prediction market on Gno.land with rules fixed at opening. A wallet that ever held shares in a disputed market sits out, even after selling every share. Eligible jurors seal their votes and publish their reasons when they reveal. The Onyx demo shows the rejected ballot, the public ruling and the payouts.
 
+| Submission field | Use |
+| --- | --- |
+| Project name | Evenhand |
+| Testnet deployment | [Onyx Markets realm](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) |
+| Public repository | [Evenhand on GitHub](https://github.com/mohitagarwal24/evenhand) |
+| Demo video | [Captioned walkthrough](https://mohitagarwal24.github.io/evenhand/demo.html) · [Direct MP4](https://mohitagarwal24.github.io/evenhand/evenhand-onyx-demo.mp4) |
+| Website | [Evenhand](https://mohitagarwal24.github.io/evenhand/) |
+| Court evidence | [Signed case replay](https://mohitagarwal24.github.io/evenhand/#case) · [Onyx court ruling](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) |
+
+Submit through the Gnome Tavern event page by December 18, 2026 at 01:00 UTC. Keep the BUIDL link or confirmation so the submission can be verified. [Gnome Tavern on DoraHacks](https://dorahacks.io/hackathon/gnome-tavern/detail)
+
 ## Prepare the Onyx deployment
 
 1. Choose a funded Onyx signing key and a fresh version path. For a new deployer, run `gnokey add evenhand-onyx`, keep the recovery phrase private, and select Onyx at the [Gno faucet](https://faucet.gno.land/). Check the signing address with `gnokey list` and confirm the chain on the [Onyx network reference](https://docs.gno.land/resources/gnoland-networks/).
 2. Run `./scripts/deploy-onyx.sh --verify KEY v1` to test and lint the rewritten release. You can also pass the public deployer address in place of `KEY`. Verification sends no transactions.
 3. Run `./scripts/deploy-onyx.sh --broadcast KEY v1` from a terminal where you can enter the key password. The script submits packages in dependency order. If a package is still pending when the script exits, look up the exact path in [Onyx GPAS](https://gpas.onyx.testnets.gno.land/) and rerun after activation. The script checks that an active package's source matches the release before advancing.
 4. Confirm the new markets and court pages render and `MarketsJSON(0,6)` returns a valid result. Verify gas, storage deposits and a wallet trade on Onyx.
+
+Run `./scripts/deploy-onyx.sh --check ADDRESS VERSION` to confirm all five packages are active and that their runtime source matches the namespaced local files. This check takes a public address and performs read-only RPC queries.
 
 ## Stage the walkthrough
 

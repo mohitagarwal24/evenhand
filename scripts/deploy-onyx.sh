@@ -2,15 +2,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if [[ "$#" != 3 || ( "$1" != "--verify" && "$1" != "--broadcast" ) ]]; then
-  printf 'Usage: %s --verify KEY_OR_ADDRESS VERSION | --broadcast KEY VERSION\n' "$0" >&2
+if [[ "$#" != 3 || ( "$1" != "--verify" && "$1" != "--broadcast" && "$1" != "--check" ) ]]; then
+  printf 'Usage: %s --verify KEY_OR_ADDRESS VERSION | --broadcast KEY VERSION | --check ADDRESS VERSION\n' "$0" >&2
   exit 2
 fi
-if ! command -v gnokey >/dev/null || ! command -v gno >/dev/null; then
+mode="$1"
+if [[ "$mode" != --check ]] && { ! command -v gnokey >/dev/null || ! command -v gno >/dev/null; }; then
   export PATH="$HOME/go/bin:$PATH"
 fi
 
-mode="$1"
 key="$2"
 version="$3"
 rpc=https://rpc.onyx.testnets.gno.land:443
@@ -19,7 +19,7 @@ args=()
 if [[ -n "${EVENHAND_KEY_HOME:-}" ]]; then
   args=(-home "$EVENHAND_KEY_HOME")
 fi
-if [[ "$mode" == --verify && "$key" =~ ^g1[023456789acdefghjklmnpqrstuvwxyz]{38}$ ]]; then
+if [[ "$mode" == --check || ( "$mode" == --verify && "$key" =~ ^g1[023456789acdefghjklmnpqrstuvwxyz]{38}$ ) ]]; then
   address="$key"
 else
   address="$(gnokey list "${args[@]}" | awk -v key="$key" '$2 == key {for(i=1;i<NF;i++) if ($i == "addr:") print $(i+1)}')"
@@ -32,11 +32,13 @@ fi
 scratch="$(mktemp -d)"
 trap 'rm -r -- "$scratch"' EXIT
 scripts/rewrite-namespace.sh "$address" "$version" "$scratch/release"
-(
-  cd "$scratch/release"
-  gno test ./gno/...
-  gno lint ./gno/...
-)
+if [[ "$mode" != --check ]]; then
+  (
+    cd "$scratch/release"
+    gno test ./gno/...
+    gno lint ./gno/...
+  )
+fi
 if [[ "$mode" == "--verify" ]]; then
   exit 0
 fi
@@ -51,7 +53,9 @@ with urllib.request.urlopen(sys.argv[1] + "/status", timeout=15) as body:
 if status["node_info"]["network"] != "onyx-1" or status["sync_info"]["catching_up"]:
     raise SystemExit("Expected a synced onyx-1 node.")
 PY
-gnokey query -remote "$rpc" "bank/balances/$address"
+if [[ "$mode" == --broadcast ]]; then
+  gnokey query -remote "$rpc" "bank/balances/$address"
+fi
 
 package_state() {
   python3 - "$rpc" "$1" "$2" <<'PY'
@@ -102,6 +106,14 @@ for component in p/pmamm p/shares p/jury r/court r/markets; do
   path="gno.land/$category/$address/evenhand/$component/$version"
   directory="$scratch/release/gno/$category/evenhand/$component"
   state="$(package_state "$path" "$directory")"
+  if [[ "$mode" == --check ]]; then
+    if [[ "$state" != active ]]; then
+      printf 'Expected an active Onyx package. %s is %s.\n' "$path" "$state" >&2
+      exit 1
+    fi
+    printf 'Active, matching source %s/%s\n' "$web" "${path#gno.land/}"
+    continue
+  fi
   if [[ "$state" == absent ]]; then
     gnokey maketx addpkg "${args[@]}" -remote "$rpc" -chainid onyx-1 -pkgpath "$path" -pkgdir "$directory" \
       -gas-wanted "${EVENHAND_DEPLOY_GAS:-50000000}" -gas-fee "${EVENHAND_DEPLOY_FEE:-150000ugnot}" \

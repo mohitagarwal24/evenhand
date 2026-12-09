@@ -22,6 +22,16 @@ To explore gnoweb with an empty workspace, start `gnodev local` at the repo root
 
 To run the web explainer, use `python3 -m http.server 4173 --directory web` and open [the local site](http://127.0.0.1:4173/). The board reads the published Onyx `v1` realm by default and labels sample and demo data. Add `?local` while the default gnodev RPC is running, or add `?realm=gno.land/r/<address>/evenhand/markets/v1` to read another Onyx realm.
 
+## Verify the public release
+
+From a clone, this read-only check uses Bash and Python 3 to confirm that all five Onyx packages are active and that their runtime source matches the checkout after the namespace rewrite.
+
+```bash
+./scripts/deploy-onyx.sh --check g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx v1
+```
+
+The demo checklist links to the signed transactions for both markets. [Onyx demo evidence](docs/demo.md#signed-onyx-evidence)
+
 ## Market lifecycle
 
 1. A creator funds the market in ugnot with a starting price, fixed question, settlement rules and close time.

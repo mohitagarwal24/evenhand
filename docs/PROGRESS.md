@@ -19,6 +19,12 @@ The [gas measurements](gas.md) distinguish signed local lifecycle calls from Ony
 
 ## Development log
 
+### December 9 submission verification
+
+- Checked the organizer's current requirements and deadline. Consolidated the exact submission links and description in the demo checklist. [Submission fields](demo.md#dorahacks-short-description) · [Gnome Tavern requirements](https://dorahacks.io/hackathon/gnome-tavern/detail#what-your-submission-needs)
+- Added a read-only `--check` mode to the deployment script. Verified all five live packages and rejected an absent version, malformed address, and local source drift without invoking Gno or gnokey. The existing namespaced `--verify` passed all tests and lint. [Verification command](../README.md#verify-the-public-release)
+- Rechecked the public case, both settled markets, the two revealed NO votes, the bond transfers and both redemptions against Onyx RPC. The signed-out browser confirmed the hosted case preview, reduced motion, native video playback and public evidence links.
+
 ### December 9 public website update
 
 - Published the replay, market case details and the video poster on GitHub Pages. The signed-out Chrome checks passed against the hosted site, including real Onyx votes, reverse scrolling, mobile playback, local and alternate realm routing, and historical links with JavaScript disabled. The hosted media matched the source files. Gno tests and lint passed across all five packages. [Case replay](https://mohitagarwal24.github.io/evenhand/#case) · [Demo video](https://mohitagarwal24.github.io/evenhand/demo.html)
