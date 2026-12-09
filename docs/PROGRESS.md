@@ -24,6 +24,7 @@ The [gas measurements](gas.md) distinguish signed local lifecycle calls from Ony
 - Checked the organizer's current requirements and deadline. Consolidated the exact submission links and description in the demo checklist. [Submission fields](demo.md#dorahacks-short-description) · [Gnome Tavern requirements](https://dorahacks.io/hackathon/gnome-tavern/detail#what-your-submission-needs)
 - Added a read-only `--check` mode to the deployment script. Verified all five live packages and rejected an absent version, malformed address, and local source drift without invoking Gno or gnokey. The existing namespaced `--verify` passed all tests and lint. [Verification command](../README.md#verify-the-public-release)
 - Rechecked the public case, both settled markets, the two revealed NO votes, the bond transfers and both redemptions against Onyx RPC. The signed-out browser confirmed the hosted case preview, reduced motion, native video playback and public evidence links.
+- A fresh public clone passed Gno tests, lint and the complete signed local rehearsal. The rehearsal verified the former holder's recusal, all three bond transfers, and both market redemptions. The remaining release step is confirming the DoraHacks submission from the submitter's account.
 
 ### December 9 public website update
 
