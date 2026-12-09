@@ -2,7 +2,7 @@ import { drawChart } from "./charts.mjs";
 import { lossRates, normalCDF, quantile } from "./model.mjs";
 import { connectScrollMotion } from "./motion.mjs";
 
-const heroProbability = document.querySelector("#hero-probability");
+const modelProbability = document.querySelector("#model-probability");
 const probability = document.querySelector("#probability");
 const remaining = document.querySelector("#remaining");
 const probabilityChart = document.querySelector("#probability-chart");
@@ -21,8 +21,8 @@ const probabilityCurve = Array.from({ length: 101 }, (_, index) => {
 });
 
 function renderProbability() {
-  const p = Number(heroProbability.value) / 100;
-  outputs["hero-probability-label"].value = `${heroProbability.value}%`;
+  const p = Number(modelProbability.value) / 100;
+  outputs["model-probability-label"].value = `${modelProbability.value}%`;
   drawChart(probabilityChart, {
     theme: "probability",
     xRange: probabilityRange,
@@ -77,7 +77,7 @@ function asPercent(value) {
   return `${(value * 100).toFixed(2)}%`;
 }
 
-for (const [input, linked] of [[heroProbability, probability], [probability, heroProbability]]) {
+for (const [input, linked] of [[modelProbability, probability], [probability, modelProbability]]) {
   input.addEventListener("input", () => {
     linked.value = input.value;
     renderProbability();
@@ -98,7 +98,7 @@ resize.observe(lossChart);
 connectScrollMotion({
   heroHandoff: document.querySelector(".hero-handoff"),
   marketRule: document.querySelector(".market-rule"),
-  caseFile: document.querySelector(".case-file"),
+  caseTrack: document.querySelector(".case-track"),
   pricingChart: lossChart,
   pricingControls: [probability, remaining],
   setPricingTrace(trace) {

@@ -11,13 +11,24 @@ All five `v1` packages are active on Onyx and match the public runtime source af
 | Contracts | Gno tests and lint passed across the five modules. The rewritten, versioned release also passed its tests. |
 | Fact market | Onyx accepted a signed trade and height observation, settled YES, and paid 196,777 ugnot to the winner. |
 | Jury market | Onyx rejected the former holder's ballot during simulation. The signed NO ruling returned the challenger bond, paid both jurors, and paid the challenger 974,110 ugnot for winning shares. The former holder received zero. |
-| Market board | Earlier browser checks exercised live local RPC, populated results, an empty realm, fallback labels and the gnoweb links. |
-| Scroll motion | Offline Chrome verified the market rule and canvas traces in both scroll directions, the one-time court entry, keyboard use, reduced motion, and static content with JavaScript disabled. Layout checked at 320, 390, 768, 1024 and 1440 px. |
+| Market board | The signed jury market links to Court Case 1. Verified the on-demand case read with real Onyx and with fixtures for commit, reveal, finalization, absent legacy fields, and unavailable or mismatched court data. |
+| Scroll motion | Chrome verified the four-stage replay in both directions, keyboard access, reduced-motion changes, static content without JavaScript, and layouts from 320 to 1440 px. |
 | Deployment | The `v1` release is active on Onyx. All 12 non-test Gno source files match. The public realm pages and JSON show both settled markets and the published court ruling. |
 
 The [gas measurements](gas.md) distinguish signed local lifecycle calls from Onyx deployment receipts, initial realm storage, and signed Onyx lifecycle calls.
 
 ## Development log
+
+### December 8 research after the Onyx walkthrough
+
+- Verified that Onyx Market 2 and Court Case 1 share the same rules hash and that the case records the markets realm as its opener. Prioritized bringing the case link, phase, active deadline and published reasons onto the board using the deployed v1 API. Polymarket's resolution feed provides a comparable phase and request link. [Resolution API precedent](https://docs.polymarket.com/changelog/predictions)
+- Identified a two-party escrow as a focused candidate for proving external court reuse. A future partner would enforce payouts in its own realm and define what happens after INVALID or a timeout. [Tavern Tab](https://github.com/Ipan8/tavern-tab) · [Kleros arbitration interfaces](https://docs.kleros.io/developers/arbitrable-apps/erc-792)
+
+### December 8 court replay and market board
+
+- The homepage opens on the signed Onyx ruling. The replay tracks four chapters as the reader scrolls and preserves the rules, recusal, reasons and payout evidence as readable content. The pricing model sits in its own section. The video page pairs playback with both market results and the canonical court record.
+- Jury market rows link to the court case even after settlement. Expanding case details reads one record and checks its case ID, rules hash and opening realm before displaying the phase, deadline, ruling or revealed reasons. The canonical link remains available if the preview fails.
+- The integration review checked live Onyx reads, sale and payout receipts, legacy and unavailable data, realm overrides, keyboard controls, reverse scrolling, reduced motion, and static content. All five Gno modules passed tests and lint.
 
 ### December 8 signed Onyx walkthrough
 

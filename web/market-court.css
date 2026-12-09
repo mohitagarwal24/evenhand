@@ -1,0 +1,38 @@
+#market-table tr:has(.market-case-link) > * { vertical-align: top; }
+
+.market-case-link {
+  display: block;
+  width: fit-content;
+  min-height: 24px;
+  margin-top: 3px;
+  color: var(--blue);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.market-case {
+  margin-top: 8px;
+  color: var(--muted);
+  font: 400 .875rem/1.45 var(--sans);
+  letter-spacing: normal;
+}
+
+.market-case-summary {
+  width: fit-content;
+  min-height: 24px;
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.market-case-content {
+  max-width: 52ch;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--line);
+}
+
+.market-case-content p + p, .market-case-content > div > p:first-child { margin-top: 5px; }
+.market-case-label { color: var(--ink); font-weight: 600; }
+.market-case-content ul { margin: 4px 0 0; padding-inline-start: 20px; }
+.market-case-content li + li { margin-top: 4px; }

@@ -24,7 +24,10 @@ if (deployment.valid) {
   const marketPath = realm.slice("gno.land".length);
   const courtPath = marketPath.replace(/\/markets(\/[^/]+)?$/, "/court$1");
   deployment.markets = `${deployment.app}${marketPath}`;
-  if (courtPath !== marketPath) deployment.court = `${deployment.app}${courtPath}`;
+  if (courtPath !== marketPath) {
+    deployment.court = `${deployment.app}${courtPath}`;
+    deployment.courtRealm = `gno.land${courtPath}`;
+  }
   if (selected === onyx && realm === onyx.realm) {
     deployment.demoFact = `${deployment.markets}:m/${onyx.factMarketId}`;
     deployment.demoJury = `${deployment.markets}:m/${onyx.juryMarketId}`;

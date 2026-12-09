@@ -1,4 +1,6 @@
-export function connectScrollMotion({ heroHandoff, marketRule, caseFile, pricingChart, pricingControls, setPricingTrace }) {
+import { connectCaseReplay } from "./court-motion.mjs";
+
+export function connectScrollMotion({ heroHandoff, marketRule, caseTrack, pricingChart, pricingControls, setPricingTrace }) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
   let trace = 1;
@@ -6,14 +8,7 @@ export function connectScrollMotion({ heroHandoff, marketRule, caseFile, pricing
   let handoff = 1;
   let pricingInUse = false;
 
-  const observer = typeof IntersectionObserver === "function" ? new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-entering");
-        observer.unobserve(entry.target);
-      }
-    }
-  }, { threshold: .15 }) : null;
+  const updateCaseReplay = connectCaseReplay(caseTrack);
   const layoutObserver = typeof ResizeObserver === "function" ? new ResizeObserver(queueUpdate) : null;
 
   function updateTrace(progress) {
@@ -41,6 +36,7 @@ export function connectScrollMotion({ heroHandoff, marketRule, caseFile, pricing
       rule = nextRule;
       marketRule.style.setProperty("--market-progress", rule);
     }
+    updateCaseReplay(viewport);
     updateTrace(pricingInUse ? 1 : progressThrough(pricingBox.top, Math.max(150, pricingBox.height * .95), viewport));
   }
 
@@ -54,7 +50,7 @@ export function connectScrollMotion({ heroHandoff, marketRule, caseFile, pricing
       removeEventListener("resize", queueUpdate);
       cancelAnimationFrame(frame);
       frame = 0;
-      observer?.disconnect();
+      updateCaseReplay(0);
       layoutObserver?.disconnect();
       heroHandoff.style.removeProperty("--handoff-progress");
       handoff = 1;
@@ -64,7 +60,6 @@ export function connectScrollMotion({ heroHandoff, marketRule, caseFile, pricing
       return;
     }
 
-    if (!caseFile.classList.contains("is-entering")) observer?.observe(caseFile);
     layoutObserver?.observe(document.body);
     addEventListener("scroll", queueUpdate, { passive: true });
     addEventListener("resize", queueUpdate);

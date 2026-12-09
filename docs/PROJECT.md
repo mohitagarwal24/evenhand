@@ -2,7 +2,7 @@
 
 Evenhand is a reusable Gno settlement layer with a binary prediction market as its first user. Its central demonstration is a dispute in which an address that held shares is recused, eligible jurors reveal their committed votes with reasons, and redemption follows the published ruling.
 
-The market and court run as Gno realms. gnoweb exposes source, state and actions. The separate browser site explains pricing and disputes and reads deployed market data through RPC.
+The market and court run as Gno realms. gnoweb exposes source, state and actions. The browser site reads deployed markets and their linked court records through RPC. It also replays the verified Onyx dispute and explains the pricing model.
 
 ## Product scope
 
@@ -43,6 +43,8 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 - [x] Connect the published site to the deployed realm and verify the links and unavailable-data behavior. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
 - [x] Refresh the presentation and README with actual Onyx links.
 - [x] Add the final Onyx walkthrough and transaction links to the presentation and README. [Demo evidence](demo.md)
+- [x] Put the signed court record on the homepage and link each step of the scroll replay to its public evidence. [Case replay](https://mohitagarwal24.github.io/evenhand/#case)
+- [x] Link live jury markets to their canonical cases and load phase, deadlines, and published reasons on demand after checking case identity.
 
 ### 3. Deploy the contracts to Onyx
 
@@ -61,6 +63,7 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 
 ### 5. Evaluate post-hackathon work
 
-- [ ] Find an independent adopter for a package or the court.
+- [ ] Verify reuse with an independently maintained two-party bounty or milestone escrow. The caller should record the fixed agreement and submitted evidence, open the case with its parties recused, and enforce its payout and timeout policies. Tavern Tab is one candidate for discussion. [Tavern Tab](https://github.com/Ipan8/tavern-tab) · [Kleros arbitration interfaces](https://docs.kleros.io/developers/arbitrable-apps/erc-792)
+- [ ] Expose absolute proposal, challenge and backstop deadlines in a future market release so clients can show the next valid action throughout the whole lifecycle.
 - [ ] Review custody, market incentives, costs and liveness independently before considering mainnet.
-- [ ] Track real direct realm usage separately from seeded demo activity and follow the organizer's retention requirements.
+- [ ] Measure challenges, completed reveals, timeout incidence and fees before tuning bonds or voting windows. Track real direct realm usage separately from seeded demo activity and follow the organizer's retention requirements.

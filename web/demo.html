@@ -4,31 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Watch Evenhand settle a chain fact and a disputed jury market on Onyx testnet.">
+  <meta name="theme-color" content="#0d1018">
   <title>Evenhand · Onyx demo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="site.css">
-  <script type="module" src="realms.mjs"></script>
 </head>
-<body>
+<body class="demo-body">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="./" aria-label="Evenhand home"><span class="brand-mark" aria-hidden="true"></span>evenhand</a>
-      <nav aria-label="Main navigation"><a href="./#markets">Market board</a><a href="./#case">Court</a></nav>
+      <nav aria-label="Main navigation"><a href="./#markets">Market board</a><a href="./#case">Case replay</a></nav>
       <a class="masthead-link" href="https://github.com/mohitagarwal24/evenhand">View source <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main class="wrap demo-page">
-    <h1>Onyx demo</h1>
-    <p class="demo-summary">A chain fact settles YES. In a disputed market, a former holder is recused, two jurors reveal their reasons, and the winning NO shares redeem.</p>
-    <video class="demo-player" controls playsinline preload="metadata" aria-label="Evenhand testnet demo with on-screen captions">
-      <source src="evenhand-onyx-demo.mp4" type="video/mp4">
-    </video>
-    <nav class="demo-links" aria-label="Demo evidence">
-      <a class="text-link" href="./#markets" data-realm-link="demoFact">Fact market</a>
-      <a class="text-link" href="./#markets" data-realm-link="demoJury">Jury market</a>
-      <a class="text-link" href="./#case" data-realm-link="demoCase">Court ruling</a>
-      <a class="text-link" href="evenhand-onyx-demo.mp4" download>Download MP4</a>
-    </nav>
+  <main class="wrap demo-page" id="main" tabindex="-1">
+    <div class="demo-heading">
+      <div>
+        <p class="eyebrow">Onyx testnet · Recorded demo</p>
+        <h1>Two markets.<br>Two settlements.</h1>
+      </div>
+      <p class="demo-summary">A signed block observation settles the first market. A court ruling settles the second, after a trader who sold every share is recused.</p>
+    </div>
+    <div class="demo-layout">
+      <div class="demo-video">
+        <video class="demo-player" controls playsinline preload="metadata" poster="evenhand-onyx-demo-poster.webp" aria-label="Evenhand testnet demo with on-screen captions">
+          <source src="evenhand-onyx-demo.mp4" type="video/mp4">
+          <a href="evenhand-onyx-demo.mp4">Open the demo video</a>
+        </video>
+        <div class="demo-video-meta"><span>1:54 · On-screen captions</span><a href="evenhand-onyx-demo.mp4" download>Download MP4 <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <section class="demo-evidence" aria-label="Demo evidence">
+        <article>
+          <p class="demo-outcome"><span>CHAIN FACT</span><strong>YES</strong></p>
+          <h2>Block height observed</h2>
+          <p>The buyer redeemed 196,777 ugnot.</p>
+          <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/1">Fact market <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <p class="demo-outcome"><span>JURY MARKET</span><strong>NO</strong></p>
+          <h2>Two jurors revealed</h2>
+          <p>The challenger redeemed 974,110 ugnot.</p>
+          <div class="demo-links">
+            <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/2">Jury market <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1">Court ruling <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <a class="text-link demo-replay-link" href="./#case">Follow the four-step case replay <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
   </main>
 </body>
 </html>
