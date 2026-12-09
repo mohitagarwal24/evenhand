@@ -19,6 +19,10 @@ The [gas measurements](gas.md) distinguish signed local lifecycle calls from Ony
 
 ## Development log
 
+### December 9 public website update
+
+- Published the replay, market case details and the video poster on GitHub Pages. The signed-out Chrome checks passed against the hosted site, including real Onyx votes, reverse scrolling, mobile playback, local and alternate realm routing, and historical links with JavaScript disabled. The hosted media matched the source files. Gno tests and lint passed across all five packages. [Case replay](https://mohitagarwal24.github.io/evenhand/#case) · [Demo video](https://mohitagarwal24.github.io/evenhand/demo.html)
+
 ### December 8 research after the Onyx walkthrough
 
 - Verified that Onyx Market 2 and Court Case 1 share the same rules hash and that the case records the markets realm as its opener. Prioritized bringing the case link, phase, active deadline and published reasons onto the board using the deployed v1 API. Polymarket's resolution feed provides a comparable phase and request link. [Resolution API precedent](https://docs.polymarket.com/changelog/predictions)
