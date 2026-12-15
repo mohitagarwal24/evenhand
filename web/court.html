@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- @head -->
+  <title>Court · Evenhand</title>
+  <meta name="description" content="A reusable court on Gno.land: staked jurors, sealed votes, published reasons and recusal based on position history.">
+  <meta property="og:title" content="The Evenhand court">
+  <meta property="og:description" content="A court any realm can call. Read the signed Onyx case where a former holder was recused.">
+  <link rel="stylesheet" href="/src/styles/court.css">
+  <script type="module" src="/src/pages/court.js"></script>
+</head>
+<body data-page="court">
+  <!-- @nav -->
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <canvas class="field" data-field="dots" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="hero-network">Court realm · <span data-realm-network>Onyx testnet</span></p>
+        <h1 id="title">A court any realm can call</h1>
+        <p class="hero-sub">Staked jurors, sealed votes and published reasons. The conflict check reads trading history, not balances.</p>
+        <div class="actions">
+          <a class="btn btn-blue" href="/jury">Become a juror</a>
+          <a class="btn btn-white" href="#case">Replay case #1</a>
+        </div>
+      </div>
+      <div class="boundary" aria-hidden="true"><span></span><span></span></div>
+    </section>
+
+    <section class="court-metrics" aria-label="Court figures">
+      <dl class="metric-strip" data-stagger>
+        <div class="metric metric-blue"><dt>Court cases opened<small data-cases-note>Onyx record</small></dt><dd data-scramble data-stat="cases">1</dd></div>
+        <div class="metric metric-black"><dt>Juror stake<small>Refundable, in GNOT</small></dt><dd data-scramble>1</dd></div>
+        <div class="metric metric-gray"><dt>Quorum on case #1<small>Strict majority decides</small></dt><dd data-scramble>2</dd></div>
+        <div class="metric metric-white"><dt>Paid to jurors<small>ugnot, from the losing bond</small></dt><dd data-scramble>1,000,000</dd></div>
+      </dl>
+    </section>
+
+    <section class="light court" id="case" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <div>
+            <p class="eyebrow">Onyx · Court case #1 · Settled Dec 8, 2026</p>
+            <h2 class="display" id="case-title" data-split>The trade ended.<br><span>The conflict remained.</span></h2>
+          </div>
+          <div>
+            <p class="lede">A trader sold every share before this market closed. The court still rejected their ballot, and two eligible jurors decided the outcome.</p>
+            <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1">Read the public ruling <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="case-question">Did the community event meet the published rules?</p>
+        <nav class="case-nav" aria-label="Case replay chapters">
+          <a href="#case-rules"><b>01</b>Rules</a><a href="#case-recusal"><b>02</b>Recusal</a><a href="#case-ruling"><b>03</b>Ruling</a><a href="#case-payouts"><b>04</b>Payouts</a>
+        </nav>
+        <div class="case-track">
+          <div class="case-visual" aria-hidden="true">
+            <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+            <div class="case-visual-header"><span>Court case #1</span><span>Onyx testnet</span></div>
+            <div class="case-panel" data-panel="rules">
+              <p>Settlement rules</p>
+              <dl class="rule-choices">
+                <div><dt>YES</dt><dd>Signed report present</dd></div>
+                <div><dt>NO</dt><dd>Report absent</dd></div>
+                <div><dt>INVALID</dt><dd>Insufficient evidence</dd></div>
+              </dl>
+            </div>
+            <div class="case-panel" data-panel="recusal">
+              <p>Former holder’s voting eligibility</p>
+              <strong class="case-metric">0<span>shares left</span></strong>
+              <div class="exit-path"><span>Held YES</span><span>Sold all</span><b>Recused</b></div>
+            </div>
+            <div class="case-panel" data-panel="ruling">
+              <p>Revealed votes · Quorum 2</p>
+              <strong class="case-metric">NO<span>final ruling</span></strong>
+              <div class="case-tally"><span>0 YES</span><b>2 NO</b></div>
+            </div>
+            <div class="case-panel" data-panel="payouts">
+              <p>Winning shares redeemed</p>
+              <strong class="case-metric amount">974,110<span>ugnot</span></strong>
+              <div class="payout-totals"><span>Challenger’s bond <b>1,000,000</b></span><span>Each juror <b>500,000</b></span></div>
+            </div>
+            <div class="case-visual-footer"><span>Recorded Dec 8, 2026</span><i></i></div>
+          </div>
+          <ol class="case-records" role="list">
+            <li class="case-step" id="case-rules" data-case-step="rules">
+              <p class="step-label"><b>01</b>Rules</p>
+              <div class="step-body">
+                <h3>YES required a signed report.</h3>
+                <p>The market fixed its rules and quorum at opening. The proposer called YES. A challenger posted a matching 1,000,000 ugnot bond to dispute it.</p>
+                <details>
+                  <summary>View the full rules and hash</summary>
+                  <p>A signed opening report was required for YES. Its absence meant NO. Insufficient evidence meant INVALID.</p>
+                  <code class="rules-hash">6a804b31309af1dc1fb0ef3be13390ee9deefbb9eb34bf9ac5a5c31d3872cb31</code>
+                  <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/2#settlement-rules">Inspect the market rules on Onyx <span aria-hidden="true">↗</span></a>
+                </details>
+              </div>
+            </li>
+            <li class="case-step" id="case-recusal" data-case-step="recusal">
+              <p class="step-label"><b>02</b>Recusal</p>
+              <div class="step-body">
+                <h3>Zero shares. Still recused.</h3>
+                <p>The trader sold all <strong>974,763 YES shares</strong>. Onyx rejected their ballot during transaction simulation because the court checks position history.</p>
+                <a class="text-link" href="https://rpc.onyx.testnets.gno.land/tx?hash=0xF5D3EE76943E21EE51E43D42FEE36A15769E446661061AED6409B14DEB07E01D">Inspect the full sale receipt <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+            <li class="case-step" id="case-ruling" data-case-step="ruling">
+              <p class="step-label"><b>03</b>Ruling</p>
+              <div class="step-body">
+                <h3>Two votes for NO.</h3>
+                <p>Two eligible jurors revealed their sealed ballots, meeting quorum. Both found that the signed report was missing.</p>
+                <details>
+                  <summary>Read both jurors’ reasons</summary>
+                  <div class="case-reasons">
+                    <blockquote><p>The signed opening report is absent.</p><cite>Juror 1 · NO</cite></blockquote>
+                    <blockquote><p>The published rules require a signed opening report for YES, and the record has none.</p><cite>Juror 2 · NO</cite></blockquote>
+                  </div>
+                </details>
+              </div>
+            </li>
+            <li class="case-step" id="case-payouts" data-case-step="payouts">
+              <p class="step-label"><b>04</b>Payouts</p>
+              <div class="step-body">
+                <h3>The winning NO shares paid out.</h3>
+                <p>The challenger redeemed <strong>974,110 ugnot</strong> and recovered their 1,000,000 ugnot bond. Each juror received 500,000 ugnot from the proposer’s bond. The former holder received zero.</p>
+                <div class="case-receipts">
+                  <a class="text-link" href="https://rpc.onyx.testnets.gno.land/tx?hash=0x28AC8BA18EF41C7317B55D5F689FC5E93CC113FCA777460BADA3EC94EB21CF07">Finalization receipt <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://rpc.onyx.testnets.gno.land/tx?hash=0x3D9758522086587A9E77FB1217D768BDCBF8D18BEEF94B6CBB079D901017ADD5">Redemption receipt <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="light duties" aria-labelledby="duties-title">
+      <div class="boundary boundary-top" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap duties-grid">
+        <div class="duties-copy">
+          <h2 class="display" id="duties-title" data-split>What jurors do</h2>
+          <p class="lede">Four calls to the court realm. The juror desk signs each one from your Adena wallet, computes the vote hash in your browser and keeps the salt you need to reveal.</p>
+          <div class="actions"><a class="btn btn-blue" href="/jury">Open the juror desk</a><a class="btn btn-outline" href="https://github.com/mohitagarwal24/evenhand#market-lifecycle">Read the juror guide</a></div>
+        </div>
+        <ol class="duty-list" role="list">
+          <li class="duty"><h3><b>01</b>Register</h3><div class="duty-body"><p>Claim a free Onyx username, then stake 1 GNOT in the court. You qualify for any market that opens after your stake.</p><code>namereg.Register("nym-yourname001")  ·  court.Register() + 1000000ugnot</code></div></li>
+          <li class="duty"><h3><b>02</b>Commit</h3><div class="duty-body"><p>When a case opens, publish only a hash of your vote, reason and a secret salt. Nobody can copy or pressure a hidden vote.</p><code>court.Commit(caseID, hash)</code></div></li>
+          <li class="duty"><h3><b>03</b>Reveal</h3><div class="duty-body"><p>After the commit window, reveal the vote and the exact reason. The court checks it against your hash and publishes it.</p><code>court.Reveal(caseID, vote, reason, salt)</code></div></li>
+          <li class="duty"><h3><b>04</b>Get paid</h3><div class="duty-body"><p>Quorum and a strict majority decide. The majority jurors split the losing side’s bond. An inconclusive case returns both bonds.</p><code>court.Finalize(caseID)</code></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="dark bonds" aria-labelledby="bonds-title">
+      <div class="wrap bonds-grid">
+        <div>
+          <h2 class="display" id="bonds-title" data-split>Where the money went<br><span>in case #1.</span></h2>
+          <p class="lede">Two bonds and one market settled in two transactions. The former holder, who sold before close, received nothing.</p>
+          <ul class="bond-legend" role="list" data-stagger>
+            <li style="--c: var(--blue)"><span>Challenger’s bond returned</span><b>1,000,000</b></li>
+            <li style="--c: var(--blue-soft)"><span>Winning NO shares redeemed</span><b>974,110</b></li>
+            <li style="--c: #fff"><span>Juror 1 · from the proposer’s bond</span><b>500,000</b></li>
+            <li style="--c: #6b757e"><span>Juror 2 · from the proposer’s bond</span><b>500,000</b></li>
+            <li style="--c: transparent"><span>Former holder</span><b>0</b></li>
+          </ul>
+        </div>
+        <figure class="donut" aria-label="Payout shares: challenger bond 33.6 percent, NO redemption 32.8 percent, each juror 16.8 percent.">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="donut-track" cx="100" cy="100" r="78"/>
+            <circle class="donut-seg" cx="100" cy="100" r="78" style="--from: 0; --len: 33.6; --c: #246eec"/>
+            <circle class="donut-seg" cx="100" cy="100" r="78" style="--from: 33.6; --len: 32.8; --c: #8fb4ff"/>
+            <circle class="donut-seg" cx="100" cy="100" r="78" style="--from: 66.4; --len: 16.8; --c: #ffffff"/>
+            <circle class="donut-seg" cx="100" cy="100" r="78" style="--from: 83.2; --len: 16.8; --c: #6b757e"/>
+          </svg>
+          <figcaption><b>2,974,110</b><span>ugnot paid out</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="light timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <h2 class="display center-heading" id="timeline-title" data-split>From challenge<br><span>to ruling.</span></h2>
+        <ol class="phases" role="list">
+          <li><b>Propose</b><p>A bonded outcome after close.</p></li>
+          <li><b>Challenge</b><p>A matching bond opens a case.</p></li>
+          <li><b>Commit</b><p>Eligible jurors seal votes.</p></li>
+          <li><b>Reveal</b><p>Votes and reasons go public.</p></li>
+          <li><b>Finalize</b><p>Anyone settles the ruling.</p></li>
+          <li><b>Redeem</b><p>Winners collect 1 ugnot a share.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="join" id="join" aria-labelledby="join-title">
+      <canvas class="field" data-field="rise" aria-hidden="true"></canvas>
+      <div class="wrap join-grid" data-stagger>
+        <article class="join-card">
+          <h2 id="join-title">Join the jury today</h2>
+          <ol class="join-steps" role="list">
+            <li><a href="https://adena.app">Install the Adena wallet <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://faucet.gno.land">Get testnet GNOT <span aria-hidden="true">↗</span></a></li>
+            <li><a href="/jury">Claim a free username and stake 1 GNOT <span aria-hidden="true">→</span></a></li>
+            <li><a href="/jury">Seal and reveal votes in the juror desk <span aria-hidden="true">→</span></a></li>
+          </ol>
+        </article>
+        <article class="join-card">
+          <h2>There’s support waiting</h2>
+          <ul role="list">
+            <li><a href="https://discord.gg/gnoland">Ask in the Gno.land Discord <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/mohitagarwal24/evenhand/issues">Open a GitHub issue <span aria-hidden="true">↗</span></a></li>
+            <li><a href="/build">Use the court in your realm <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

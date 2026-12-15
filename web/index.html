@@ -1,261 +1,163 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Prediction markets on Gno.land with fixed settlement rules and public jury votes and reasons.">
-  <meta name="theme-color" content="#0d1018">
-  <title>Evenhand · Prediction markets on Gno.land</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="court.css">
-  <link rel="stylesheet" href="market-court.css">
-  <script type="module" src="markets.mjs"></script>
-  <script type="module" src="main.mjs"></script>
+  <!-- @head -->
+  <title>Evenhand · Markets with an even hand</title>
+  <meta name="description" content="Prediction markets on Gno.land where anyone who ever held a position sits out the verdict. Rules sealed at opening, sealed jury votes and published reasons.">
+  <meta property="og:title" content="Evenhand · Markets with an even hand">
+  <meta property="og:description" content="Trade. Dispute. Rule. A former holder sold every share and was still recused. Read the signed Onyx ruling.">
+  <link rel="stylesheet" href="/src/styles/home.css">
+  <script type="module" src="/src/pages/home.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="brand" href="./" aria-label="Evenhand home"><span class="brand-mark" aria-hidden="true"></span>evenhand</a>
-      <nav aria-label="Main navigation"><a href="#markets">Market board</a><a href="#case">Case replay</a><a href="#curve">Pricing</a></nav>
-      <a class="masthead-link" href="https://github.com/mohitagarwal24/evenhand">View source <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-
+<body data-page="home">
+  <!-- @nav -->
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="title">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="network" data-realm-network>Gno.land testnet</p>
-          <h1 id="title">Prediction markets.<br><span>Public rulings.</span></h1>
-          <p class="intro">Trade YES or NO under fixed rules. If a result is disputed, former holders sit out and eligible jurors publish their votes and reasons.</p>
-          <div class="hero-actions">
-            <a class="button" href="#case">Trace the Onyx case <span aria-hidden="true">↓</span></a>
-            <a class="button secondary-button" href="demo.html">Watch the demo <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="realm-actions">
-            <a href="#markets" data-realm-link="markets">Open Markets<span class="link-arrow" aria-hidden="true"><span>↓</span><span>↗</span></span></a>
-            <a href="#case" data-realm-link="court">Open Court<span class="link-arrow" aria-hidden="true"><span>↓</span><span>↗</span></span></a>
-          </div>
+      <canvas class="field" data-field="rain" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="hero-network"><span data-realm-network>Onyx testnet</span> · 5 packages live</p>
+        <h1 id="title">Markets with an even hand</h1>
+        <p class="hero-sub">Trade. Dispute. Rule. Prediction markets on Gno.land where anyone who ever held a position sits out the verdict.</p>
+        <div class="actions">
+          <a class="btn btn-blue" href="/markets#board">Start trading</a>
+          <a class="btn btn-white" href="/jury">Become a juror</a>
         </div>
-        <figure class="verdict-card" aria-labelledby="verdict-title">
-          <figcaption class="verdict-caption" id="verdict-title"><span>ONYX DEMO RECORD</span><span>COURT CASE #1</span></figcaption>
-          <div class="verdict-main">
-            <div class="verdict-outcome"><span>FINAL RULING</span><strong>NO</strong></div>
-            <div class="verdict-tally">
-              <span>REVEALED VOTES</span>
-              <div><span>YES</span><i aria-hidden="true"></i><strong>0</strong></div>
-              <div><span>NO</span><i class="voted" aria-hidden="true"></i><strong>2</strong></div>
-            </div>
-          </div>
-          <dl class="verdict-totals">
-            <div><dt>Former holder</dt><dd>Recused · 0 shares left</dd></div>
-            <div><dt>Winning redemption</dt><dd>974,110 <small>ugnot</small></dd></div>
-          </dl>
-        </figure>
       </div>
-      <div class="hero-handoff" aria-hidden="true"><span></span><span></span></div>
+      <div class="boundary" aria-hidden="true"><span></span><span></span></div>
     </section>
 
-    <section class="wrap market-section" id="markets" aria-labelledby="market-title" data-state="sample">
-      <div class="section-heading">
-        <h2 id="market-title">Markets</h2>
-        <p id="live-status" class="data-label" role="status">Sample data</p>
-      </div>
-      <div class="market-rule" aria-hidden="true"></div>
-      <table id="market-table" aria-labelledby="market-title" aria-describedby="market-note">
-        <thead>
-          <tr><th scope="col">Market</th><th scope="col">Settlement</th><th scope="col">Status</th><th scope="col">Price / result</th></tr>
-        </thead>
-        <tbody id="market-list">
-          <tr>
-            <th scope="row">Will Onyx reach the target block?</th>
-            <td class="settlement">Chain fact</td>
-            <td class="market-state">Open</td>
-            <td class="market-result">65% YES</td>
-          </tr>
-          <tr>
-            <th scope="row">Did the event meet the published rules?</th>
-            <td class="settlement">Jury</td>
-            <td class="market-state">Settled</td>
-            <td class="market-result">NO</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="section-note" id="market-note">Illustrative prices and outcomes.</p>
-      <div class="market-message" id="market-loading" hidden>
-        <p>Checking the realm for markets…</p>
-      </div>
-      <div class="market-message" id="market-empty" hidden>
-        <div>
-          <h3>No markets have opened yet.</h3>
-          <p>See how a challenged outcome reached a ruling in the recorded Onyx demo.</p>
-        </div>
-        <a class="text-link" href="#case">Replay the Onyx case <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-
-    <section class="court" id="case" aria-labelledby="case-title">
-      <div class="wrap court-layout">
-        <div class="court-copy">
-          <div>
-            <p class="eyebrow">Onyx demo · Court case #1</p>
-            <h2 id="case-title">The trade ended.<br>The conflict remained.</h2>
+    <section class="stack" id="stack" aria-labelledby="stack-title">
+      <div class="stack-frame">
+        <div class="stack-copy">
+          <i class="corner" aria-hidden="true"></i><i class="corner" aria-hidden="true"></i><i class="corner" aria-hidden="true"></i><i class="corner" aria-hidden="true"></i>
+          <h2 class="stack-kicker" id="stack-title">The Evenhand settlement stack</h2>
+          <div class="stack-texts">
+            <article class="stack-text">
+              <h3>Trade. Dispute. Rule.</h3>
+              <p>Three primitives on Gno.land: a priced market, a bonded challenge and a reusable court.</p>
+              <img class="stack-static" src="/art/stack-0.svg" alt="A blue base with a white tray holding a white YES coin and a black NO coin." width="420" height="320">
+            </article>
+            <article class="stack-text">
+              <h3>Rules are sealed before the first trade.</h3>
+              <p>The question, settlement terms, windows and bond are hashed when the market opens. Nobody edits them later.</p>
+              <img class="stack-static" src="/art/stack-1.svg" alt="A tall blue block with a white rules sheet riveted to its top." width="420" height="320" loading="lazy">
+            </article>
+            <article class="stack-text">
+              <h3>Sold every share? You still sit out.</h3>
+              <p>The court reads position history, not balances. Every address that ever held a side is recused.</p>
+              <img class="stack-static" src="/art/stack-2.svg" alt="Four blue pillars inside a frame, and a dashed, crossed-out pillar in the middle." width="420" height="320" loading="lazy">
+            </article>
+            <article class="stack-text">
+              <h3>Jurors seal votes, then publish reasons.</h3>
+              <p>Commit a hash, then reveal the vote with a written reason. Quorum and a strict majority decide.</p>
+              <img class="stack-static" src="/art/stack-3.svg" alt="Two sealed blue ballots beside lines of written reasons on a white sheet." width="420" height="320" loading="lazy">
+            </article>
+            <article class="stack-text">
+              <h3>The ruling pays out on-chain.</h3>
+              <p>Winning shares redeem for 1 ugnot each. The losing bond pays the jurors in the majority.</p>
+              <img class="stack-static" src="/art/stack-4.svg" alt="A studded white plate with a black tile set in, and a blue block lifting off above it." width="420" height="320" loading="lazy">
+            </article>
           </div>
-          <div>
-            <p>A trader sold every share before this market closed. Evenhand’s court still rejected their ballot, and two eligible jurors decided the outcome.</p>
-            <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1">Read the public ruling <span aria-hidden="true">↗</span></a>
+          <div class="stack-pager" role="group" aria-label="Settlement stack steps" hidden>
+            <button type="button" aria-label="Step 1: Trade, dispute, rule"></button>
+            <button type="button" aria-label="Step 2: Sealed rules"></button>
+            <button type="button" aria-label="Step 3: Recusal"></button>
+            <button type="button" aria-label="Step 4: Sealed votes"></button>
+            <button type="button" aria-label="Step 5: Payout"></button>
           </div>
         </div>
-        <p class="case-question">Did the community event meet the published rules?</p>
-        <nav class="case-nav" aria-label="Case replay chapters">
-          <a href="#case-rules">Rules</a><a href="#case-recusal">Recusal</a><a href="#case-ruling">Ruling</a><a href="#case-payouts">Payouts</a>
-        </nav>
-        <div class="case-track">
-          <div class="case-visual" aria-hidden="true">
-            <div class="case-visual-header"><span>COURT CASE #1</span><span>ONYX TESTNET</span></div>
-            <div class="case-panel" data-panel="rules">
-              <p>Settlement rules</p>
-              <dl class="rule-choices">
-                <div><dt>YES</dt><dd>Signed report present</dd></div>
-                <div><dt>NO</dt><dd>Report absent</dd></div>
-                <div><dt>INVALID</dt><dd>Insufficient evidence</dd></div>
-              </dl>
-            </div>
-            <div class="case-panel" data-panel="recusal">
-              <p>Former holder’s voting eligibility</p>
-              <strong class="case-metric">0<span>shares left</span></strong>
-              <div class="exit-path"><span>Held YES</span><span>Sold all</span><b>Recused</b></div>
-            </div>
-            <div class="case-panel" data-panel="ruling">
-              <p>Revealed votes · Quorum 2</p>
-              <strong class="case-metric">NO<span>final ruling</span></strong>
-              <div class="case-tally"><span>0 YES</span><b>2 NO</b></div>
-            </div>
-            <div class="case-panel" data-panel="payouts">
-              <p>Winning shares redeemed</p>
-              <strong class="case-metric amount">974,110<span>ugnot</span></strong>
-              <div class="payout-totals"><span>Challenger’s bond <b>1,000,000</b></span><span>Each juror <b>500,000</b></span></div>
-            </div>
-            <div class="case-visual-footer"><span>RECORDED DEC 8, 2026</span><i></i></div>
-          </div>
-          <ol class="case-records" role="list">
-            <li class="case-step" id="case-rules" data-case-step="rules">
-              <p class="step-label">Rules</p>
-              <h3>YES required a signed report.</h3>
-              <p>The market fixed its rules and quorum at opening. The proposer called YES. A challenger posted a matching 1,000,000 ugnot bond to dispute it.</p>
-              <details>
-                <summary>View the full rules and hash</summary>
-                <p>A signed opening report was required for YES. Its absence meant NO. Insufficient evidence meant INVALID.</p>
-                <code class="rules-hash">6a804b31309af1dc1fb0ef3be13390ee9deefbb9eb34bf9ac5a5c31d3872cb31</code>
-                <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/2#settlement-rules">Inspect the market rules on Onyx <span aria-hidden="true">↗</span></a>
-              </details>
-            </li>
-            <li class="case-step" id="case-recusal" data-case-step="recusal">
-              <p class="step-label">Recusal</p>
-              <h3>Zero shares. Still recused.</h3>
-              <p>The trader sold all <strong>974,763 YES shares</strong>. Onyx rejected their ballot during transaction simulation because the court checks position history.</p>
-              <a class="text-link" href="https://rpc.onyx.testnets.gno.land/tx?hash=0xF5D3EE76943E21EE51E43D42FEE36A15769E446661061AED6409B14DEB07E01D">Inspect the full sale receipt <span aria-hidden="true">↗</span></a>
-            </li>
-            <li class="case-step" id="case-ruling" data-case-step="ruling">
-              <p class="step-label">Ruling</p>
-              <h3>Two votes for NO.</h3>
-              <p>Two eligible jurors revealed their sealed ballots, meeting quorum. Both found that the signed report was missing.</p>
-              <details>
-                <summary>Read both jurors’ reasons</summary>
-                <div class="case-reasons">
-                  <blockquote><p>The signed opening report is absent.</p><cite>Juror 1 · NO</cite></blockquote>
-                  <blockquote><p>The published rules require a signed opening report for YES, and the record has none.</p><cite>Juror 2 · NO</cite></blockquote>
-                </div>
-              </details>
-            </li>
-            <li class="case-step" id="case-payouts" data-case-step="payouts">
-              <p class="step-label">Payouts</p>
-              <h3>The winning NO shares paid out.</h3>
-              <p>The challenger redeemed <strong>974,110 ugnot</strong> and recovered their 1,000,000 ugnot bond. Each juror received 500,000 ugnot from the proposer’s bond. The former holder received zero.</p>
-              <div class="case-receipts">
-                <a class="text-link" href="https://rpc.onyx.testnets.gno.land/tx?hash=0x28AC8BA18EF41C7317B55D5F689FC5E93CC113FCA777460BADA3EC94EB21CF07">Finalization receipt <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://rpc.onyx.testnets.gno.land/tx?hash=0x3D9758522086587A9E77FB1217D768BDCBF8D18BEEF94B6CBB079D901017ADD5">Redemption receipt <span aria-hidden="true">↗</span></a>
-              </div>
-            </li>
-          </ol>
-        </div>
-        <div class="case-watch">
-          <div><h3>Watch both markets settle.</h3><p>See the signed fact observation, court ruling, and payouts.</p></div>
-          <a class="button" href="demo.html">Play the 1:54 demo <span aria-hidden="true">↗</span></a>
+        <div class="stack-art art-frame" aria-hidden="true">
+          <div class="stack-card"><canvas class="stack-canvas"></canvas></div>
+          <p class="stack-count"><b>01</b><span>/ 05</span></p>
         </div>
       </div>
     </section>
 
-    <section class="wrap pricing" id="curve" aria-labelledby="curve-title">
-      <div class="section-heading pricing-heading">
-        <h2 id="curve-title">Liquidity pricing</h2>
-        <p>Change the odds and time remaining to see how the pricing curve and modeled arbitrage losses respond.</p>
+    <section class="dark audiences" aria-label="Who Evenhand is for">
+      <div class="wrap audience-grid" data-stagger>
+        <article class="audience">
+          <div class="audience-head"><h2>Traders</h2><img src="/art/traders.svg" alt="" width="200" height="160" loading="lazy"></div>
+          <ul class="feature-list">
+            <li>Rules and the close time are fixed when the market opens.</li>
+            <li>Every YES + NO pair is backed by 1 ugnot of collateral.</li>
+            <li>Prices come from a Gaussian pm-AMM built for binary odds.</li>
+          </ul>
+          <a class="bar-cta" href="/markets"><span>Explore the markets</span><i aria-hidden="true">→</i></a>
+        </article>
+        <article class="audience">
+          <div class="audience-head"><h2>Jurors</h2><img src="/art/jurors.svg" alt="" width="200" height="160" loading="lazy"></div>
+          <ul class="feature-list">
+            <li>Claim a free username and stake 1 GNOT before a market opens.</li>
+            <li>Seal your vote, then publish it with your reason.</li>
+            <li>Jurors in the majority split the losing side’s bond.</li>
+          </ul>
+          <a class="bar-cta" href="/court#join"><span>Join the court</span><i aria-hidden="true">→</i></a>
+        </article>
+        <article class="audience">
+          <div class="audience-head"><h2>Builders</h2><img src="/art/builders.svg" alt="" width="200" height="160" loading="lazy"></div>
+          <ul class="feature-list">
+            <li>Open a court case from any realm with your own conflict set.</li>
+            <li>Import the jury, share-ledger or pm-AMM packages.</li>
+            <li>Read every ruling as JSON or as a gnoweb page.</li>
+          </ul>
+          <a class="bar-cta" href="/build"><span>See the building blocks</span><i aria-hidden="true">→</i></a>
+        </article>
       </div>
-      <div class="pricing-layout">
-        <figure class="probability-instrument">
-          <figcaption>
-            <span class="instrument-key">pm-AMM price model</span>
-            <div class="price-readout">
-              <label for="model-probability">YES probability</label>
-              <output for="model-probability" id="model-probability-label">65%</output>
-            </div>
-          </figcaption>
-          <canvas id="probability-chart" aria-hidden="true"></canvas>
-          <div class="probability-controls">
-            <p class="axis-label">Reserve difference ÷ liquidity</p>
-            <input id="model-probability" type="range" min="2" max="98" value="65">
-          </div>
-          <p class="chart-fallback">Example price. Equal reserves imply a 50% YES price.</p>
-        </figure>
-        <div class="pricing-comparison">
-          <div class="pricing-controls">
-            <div>
-              <div class="range-label">
-                <label for="probability">YES probability</label>
-                <output id="probability-label" for="probability">65%</output>
-              </div>
-              <input type="range" id="probability" min="2" max="98" value="65">
-            </div>
-            <div>
-              <div class="range-label">
-                <label for="remaining">Market time remaining</label>
-                <output id="remaining-label" for="remaining">75%</output>
-              </div>
-              <input type="range" id="remaining" min="10" max="100" value="75">
-            </div>
-          </div>
-          <figure class="loss-instrument">
-            <figcaption>
-              <span>Modeled loss per 1% of market lifetime</span>
-              <div class="loss-legend">
-                <span class="legend-item"><i aria-hidden="true"></i>pm-AMM <output id="pm-rate">0.67%</output></span>
-                <span class="legend-item"><i aria-hidden="true"></i>Constant product <output id="cp-rate">0.44%</output></span>
-              </div>
-            </figcaption>
-            <canvas id="loss-chart" aria-hidden="true"></canvas>
-            <p class="axis-label">YES probability</p>
-            <p class="chart-fallback">Example at 65% YES probability with 75% of the market’s lifetime remaining.</p>
-          </figure>
+    </section>
+
+    <section class="assembly" aria-labelledby="assembly-title">
+      <div class="assembly-stage">
+        <h2 class="assembly-title" id="assembly-title">Settled on<br>Gno.land</h2>
+        <div class="assembly-art" aria-hidden="true">
+          <canvas class="assembly-canvas"></canvas>
+          <img class="assembly-static" src="/art/assembly.svg" alt="" width="520" height="380" loading="lazy">
         </div>
       </div>
-      <a class="text-link research-link" href="https://www.paradigm.xyz/writing/pm-amm">Read the pm-AMM research <span aria-hidden="true">↗</span></a>
+      <div class="wrap assembly-copy">
+        <p class="eyebrow">Signed on Onyx · Dec 8, 2026</p>
+        <h3 class="display" data-split>Two markets went from first trade to final payout.</h3>
+        <p class="lede">A block-height market settled YES on its own. A jury market was challenged, ruled NO by two eligible jurors, and paid the winner. Every step has a public receipt.</p>
+        <div class="actions">
+          <a class="btn btn-blue" href="/court#case">Trace the case</a>
+          <a class="btn btn-white" href="/demo">Watch the walkthrough</a>
+        </div>
+      </div>
+      <dl class="metric-strip proof-strip" data-stagger>
+        <div class="metric metric-blue"><dt>Gno packages live on Onyx</dt><dd data-scramble>5</dd></div>
+        <div class="metric metric-black"><dt>Markets settled on-chain</dt><dd data-scramble data-stat="settled">2/2</dd></div>
+        <div class="metric metric-gray"><dt>Shares left. Still recused.</dt><dd data-scramble>0</dd></div>
+        <div class="metric metric-white"><dt>ugnot redeemed by the winner</dt><dd data-scramble>974,110</dd></div>
+      </dl>
+    </section>
+
+    <section class="light verified" aria-labelledby="verified-title">
+      <div class="boundary boundary-top" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap verified-grid">
+        <div class="verified-copy">
+          <p class="eyebrow">Verified release</p>
+          <h2 class="display" id="verified-title" data-split>Checked<br><span>byte for byte.</span></h2>
+          <p class="lede">All five packages pass <code>gno test</code> and <code>gno lint</code>. The 12 deployed source files match the release. A signed rehearsal replays both markets from a fresh clone.</p>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://github.com/mohitagarwal24/evenhand/blob/main/docs/security.md">Security notes</a>
+            <a class="btn btn-outline" href="https://github.com/mohitagarwal24/evenhand/blob/main/docs/gas.md">Gas report</a>
+          </div>
+        </div>
+        <figure class="verified-art"><img src="/art/verified.svg" alt="" width="620" height="420" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="ethos" aria-labelledby="ethos-title">
+      <canvas class="field" data-field="rise" aria-hidden="true"></canvas>
+      <div class="ethos-inner">
+        <p class="ethos-label">Evenhand / Ethos</p>
+        <h2 id="ethos-title" data-split>Whoever holds the bet doesn’t settle it.</h2>
+        <div class="actions" data-reveal>
+          <a class="btn btn-blue" href="/markets#board">Trade a live market</a>
+          <a class="btn btn-white" href="/demo">Watch the walkthrough</a>
+        </div>
+      </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <nav aria-label="Footer">
-        <a href="demo.html">Video demo</a>
-        <a href="deck.html">Presentation</a>
-        <a href="https://github.com/mohitagarwal24/evenhand">Source <span aria-hidden="true">↗</span></a>
-        <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
-      </nav>
-      <a class="footer-wordmark" href="./" aria-label="Evenhand home">evenhand</a>
-    </div>
-  </footer>
+  <!-- @footer -->
 </body>
 </html>

@@ -3,68 +3,242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evenhand presentation</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="realms.mjs"></script>
+  <meta name="theme-color" content="#000000">
+  <title>Evenhand · Presentation</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/src/styles/base.css">
   <style>
-    .deck { max-width: 1100px; margin: 2rem auto; }
-    .slide { min-height: 70vh; padding: 8%; border: 1px solid var(--line); background: var(--sheet); display: grid; align-content: center; margin-block: 1rem; }
-    .slide h1 { font-size: clamp(3.6rem, 9vw, 7rem); }
-    .slide p:not(.eyebrow), .slide li { font-size: clamp(1rem, 2.2vw, 1.5rem); max-width: 39rem; }
-    .slide h1 + p { margin-top: 1.5rem; }
-    .slide .eyebrow { margin-bottom: .9rem; }
-    .slide[hidden] { display: none; }
-    .deck-nav { display: flex; gap: .8rem; align-items: center; }
-    .deck-nav button { border: 1px solid var(--line); padding: .5rem .8rem; font: inherit; background: var(--sheet); color: var(--ink); }
-    .deck-nav button:enabled { cursor: pointer; }
-    .release-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+    body { overflow: hidden; background: #050606; }
+    .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+    .slide { position: absolute; padding: 0; top: 50%; left: 50%; width: 1600px; height: 900px; overflow: hidden; background: var(--black); color: var(--white); transform: translate(-50%, -50%) scale(var(--fit, 1)); }
+    .slide[hidden] { display: block !important; visibility: hidden; }
+    .slide.light { padding: 0; background: var(--paper); color: var(--ink); }
+    .pad { position: absolute; inset: 0; padding: 84px 96px; }
+    .tag { position: absolute; left: 96px; bottom: 44px; display: flex; gap: 14px; align-items: center; color: var(--muted-dark); font: 500 15px/1 var(--mono); }
+    .light .tag { color: var(--muted-light); }
+    .tag::before { width: 9px; height: 9px; content: ""; background: var(--blue); }
+    .num { position: absolute; right: 96px; bottom: 44px; color: var(--muted-dark); font: 500 15px/1 var(--mono); }
+    .light .num { color: var(--muted-light); }
+    .kicker { margin-bottom: 26px; color: var(--blue); font: 500 18px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .slide h1 { font-size: 132px; }
+    .slide h2 { font-size: 92px; font-weight: 500; line-height: 1; letter-spacing: -.045em; }
+    .slide h2 span { color: #8b8e8a; }
+    .slide.dark h2 span { color: #646969; }
+    .lede { max-width: 30ch; margin-top: 30px; font-size: 30px; line-height: 1.35; color: #d9dcdc; }
+    .light .lede { color: var(--muted-light); }
+    .cover .mark-field { position: absolute; inset: 0; }
+    .cover .pad { display: grid; align-content: center; justify-items: center; text-align: center; }
+    .cover .hero-network { font-size: 18px; margin-bottom: 34px; }
+    .cover .lede { max-width: 34ch; margin-inline: auto; text-align: center; color: var(--white); font-weight: 500; }
+    .cover .brand-line { position: absolute; top: 56px; left: 50%; display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 500; letter-spacing: -.03em; transform: translateX(-50%); }
+    .cover .brand-line svg { width: 40px; fill: var(--blue); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; height: 100%; }
+    .big-stat { font-size: 200px; font-weight: 400; line-height: .9; letter-spacing: -.06em; }
+    .stat-caption { margin-top: 20px; font-size: 32px; line-height: 1.25; font-weight: 500; max-width: 18ch; }
+    .source { margin-top: 26px; color: var(--muted-light); font: 400 16px/1.4 var(--mono); }
+    .split { position: absolute; inset: 60px; display: grid; grid-template-columns: 1fr 1fr; }
+    .split-copy { position: relative; display: grid; align-content: center; gap: 26px; padding: 70px; background: var(--blue); text-align: center; }
+    .split-copy h2 { font-size: 78px; }
+    .split-copy p { max-width: 30ch; margin-inline: auto; color: #e2ebff; font-size: 28px; line-height: 1.35; }
+    .split-art { display: grid; place-items: center; border: 1px solid var(--card-line); background: radial-gradient(circle, #343a3a 1.4px, transparent 2px) center / 86px 74px, var(--black); }
+    .split-art img { width: 74%; aspect-ratio: 4 / 3; padding: 7%; background: var(--paper); object-fit: contain; }
+    .split-copy i { position: absolute; width: 18px; height: 18px; }
+    .split-copy i::before, .split-copy i::after { position: absolute; content: ""; background: #ffffffc0; }
+    .split-copy i::before { inset: 8.5px 0 auto; height: 1px; }
+    .split-copy i::after { inset: 0 auto 0 8.5px; width: 1px; }
+    .split-copy i:nth-of-type(1) { top: 22px; left: 22px; } .split-copy i:nth-of-type(2) { top: 22px; right: 22px; }
+    .split-copy i:nth-of-type(3) { bottom: 22px; left: 22px; } .split-copy i:nth-of-type(4) { bottom: 22px; right: 22px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 60px; }
+    .cards.three { grid-template-columns: repeat(3, 1fr); }
+    .card h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 12px 16px; border-radius: 4px; background: var(--card); color: var(--white); font-size: 22px; font-weight: 500; }
+    .card h3 b { display: inline-grid; place-items: center; min-width: 38px; height: 30px; background: var(--blue); font: 500 16px/1 var(--mono); }
+    .card div { min-height: 300px; padding: 24px; border-radius: 4px; background: var(--black); color: #e6e7e7; font-size: 24px; line-height: 1.4; }
+    .dark .card div { background: var(--panel); border: 1px solid var(--card-line); }
+    .card code { display: block; margin-top: 20px; padding: 14px; background: #151717; color: var(--blue-soft); font: 400 17px/1.5 var(--mono); }
+    .strip { position: absolute; left: 0; right: 0; bottom: 110px; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .strip .metric { min-height: 280px; padding: 30px 30px 34px; }
+    .strip .metric dd { font-size: 92px; }
+    .strip .metric dt { font-size: 24px; }
+    .strip .metric::before, .strip .metric::after { width: 10px; height: 10px; right: 26px; }
+    .quotes { display: grid; gap: 16px; }
+    .quotes blockquote { margin: 0; padding: 26px 30px; border-left: 4px solid var(--blue); background: var(--black); color: var(--white); font-size: 28px; line-height: 1.35; }
+    .quotes cite { display: block; margin-top: 12px; color: var(--muted-dark); font: 500 17px/1.3 var(--mono); font-style: normal; }
+    .checks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .checks li { position: relative; padding: 22px 24px 22px 60px; background: var(--card); font-size: 25px; line-height: 1.35; }
+    .checks li::before { position: absolute; left: 26px; top: 32px; width: 13px; height: 13px; content: ""; background: var(--blue); }
+    .light .checks li { background: var(--black); color: var(--white); }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+    .timeline div { padding: 26px; border-top: 3px solid var(--blue); background: var(--panel); min-height: 260px; }
+    .timeline b { display: block; margin-bottom: 16px; color: var(--blue-soft); font: 500 18px/1 var(--mono); text-transform: uppercase; }
+    .timeline p { font-size: 25px; line-height: 1.35; }
+    .close .mark-field { position: absolute; inset: 0; }
+    .close .pad { display: grid; align-content: center; justify-items: center; text-align: center; }
+    .close h2 { max-width: 13ch; font-size: 112px; }
+    .close .ethos-label { font-size: 22px; }
+    .links { display: grid; grid-template-columns: repeat(2, auto); gap: 14px 60px; margin-top: 54px; font: 500 22px/1.3 var(--mono); text-align: left; }
+    .links a { color: var(--blue-soft); text-decoration: none; }
+    .links span { color: var(--muted-dark); }
+    .deck-nav { position: fixed; z-index: 5; right: 18px; bottom: 16px; display: flex; gap: 6px; align-items: center; padding: 4px; border: 1px solid #2b302f; border-radius: 6px; background: #181c1b; }
+    .deck-nav button { min-width: 40px; height: 36px; border: 0; border-radius: 4px; background: var(--blue); color: var(--white); font: 500 15px var(--sans); cursor: pointer; }
+    .deck-nav button:disabled { background: #2b302f; color: #777; cursor: default; }
+    .deck-nav output { min-width: 64px; color: var(--muted-dark); font: 500 13px var(--mono); text-align: center; }
+    .deck-home { position: fixed; z-index: 5; left: 18px; bottom: 16px; color: var(--muted-dark); font-size: 13px; }
     @media print {
-      @page { size: landscape; margin: 0; }
-      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      header, .deck-nav { display: none !important; }
-      .deck { width: 100%; max-width: none; margin: 0; }
-      .slide, .slide[hidden] { min-height: 100vh; margin: 0; display: grid; break-after: page; border: 0; }
-      .slide:last-child { break-after: auto; }
+      @page { size: 1600px 900px; margin: 0; }
+      body { overflow: visible; background: var(--black); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck { position: static; display: block; }
+      .slide, .slide[hidden] { position: relative; top: 0; left: 0; visibility: visible; transform: none; break-after: page; }
+      .slide:last-of-type { break-after: auto; }
+      .deck-nav, .deck-home { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="wrap masthead"><a class="brand" href="index.html">◐ evenhand</a><span class="mono">PROJECT PRESENTATION</span></header>
-  <main class="wrap deck">
-    <section class="slide"><p class="eyebrow">Evenhand</p><h1>Who settles<br><em>the bet?</em></h1><p>Prediction markets with fixed settlement rules and public jury reasons.</p></section>
-    <section class="slide"><p class="eyebrow">The problem</p><h2>Users need to know who can settle a dispute.</h2><p>Rule changes and undisclosed conflicts make it harder for traders to trust an outcome.</p></section>
-    <section class="slide"><p class="eyebrow">The market</p><h2>Set the terms before the first trade.</h2><p>The question, market parameters and settlement windows are committed at creation. Inspect the rules hash and realm source.</p></section>
-    <section class="slide"><p class="eyebrow">The court</p><h2>A trader's address is ineligible.</h2><p>The court checks historical positions. Eligible jurors commit, reveal and publish a reason with every vote.</p></section>
-    <section class="slide"><p class="eyebrow">The fact route</p><h2>Let chain state answer observable questions.</h2><p>An observation of a qualifying block height before close settles YES. If the window ends without one, the market settles NO.</p></section>
-    <section class="slide"><p class="eyebrow">Pricing</p><h2>A Gaussian curve for binary odds.</h2><p>The pm-AMM models arbitrage loss across odds. Integer complete sets govern solvency and redemption.</p></section>
-    <section class="slide"><p class="eyebrow">Reuse</p><h2>Other realms can use the court.</h2><p>Reuse the pricing, ledger or jury package. A realm can open a case with its own conflict set and eligibility cutoff.</p></section>
-    <section class="slide"><p class="eyebrow">Local rehearsal</p><h2>Two markets, two settlement routes.</h2><p>Signed local transactions verified fact settlement, a trader's rejected vote, a NO ruling and redemption. A sample buy used about 14M gas.</p></section>
-    <section class="slide"><p class="eyebrow">Testnet demo</p><h2>Both markets settled on Onyx.</h2><p>Inspect the fact settlement and the court's public ruling, or watch the signed walkthrough.</p><p class="release-links"><a href="index.html#markets" data-realm-link="demoFact">Fact market</a><a href="index.html#case" data-realm-link="demoCase">Court ruling</a><a href="demo.html">Watch demo</a></p></section>
-    <section class="slide"><p class="eyebrow">Integration</p><h2>Start with one real adopter.</h2><p>Use the reusable court in another realm and validate the settlement and custody design before mainnet.</p></section>
-    <nav class="deck-nav" aria-label="Slides" hidden><button type="button" id="prev">← Previous</button><output id="slide-index" aria-live="polite"></output><button type="button" id="next">Next →</button></nav>
+  <main class="deck" aria-label="Evenhand presentation">
+    <section class="slide cover" aria-label="Slide 1: Markets with an even hand">
+      <canvas class="mark-field" data-field="rain" aria-hidden="true"></canvas>
+      <p class="brand-line"><svg viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="9" rx="4.5"/><rect y="13" width="30" height="9" rx="4.5"/></svg>Evenhand</p>
+      <div class="pad">
+        <p class="hero-network">Gnome Tavern · Live on Onyx testnet</p>
+        <h1>Markets with an even hand</h1>
+        <p class="lede">Prediction markets on Gno.land where anyone who ever held a position sits out the verdict.</p>
+      </div>
+    </section>
+
+    <section class="slide light" aria-label="Slide 2: The problem">
+      <div class="pad two">
+        <div>
+          <p class="kicker">The problem</p>
+          <h2>Who settles<br><span>the bet?</span></h2>
+          <p class="lede">Prediction markets price the truth well. Settling a disputed question is where trust breaks.</p>
+        </div>
+        <div>
+          <p class="big-stat">$7M</p>
+          <p class="stat-caption">market resolved YES on a deal that had not been signed.</p>
+          <p class="source">Polymarket · UMA token vote · March 2025<br>Nothing in the vote stopped a voter from holding a position.</p>
+        </div>
+      </div>
+      <span class="tag">Evenhand</span><span class="num">02</span>
+    </section>
+
+    <section class="slide" aria-label="Slide 3: The insight">
+      <div class="split">
+        <div class="split-copy"><i></i><i></i><i></i><i></i>
+          <p style="font-size:22px;color:#fff">The insight</p>
+          <h2>Balances lie. History doesn’t.</h2>
+          <p>The court recuses every address that ever held a side, plus the creator, proposer and challenger. Selling first doesn’t help.</p>
+        </div>
+        <div class="split-art"><img src="/art/stack-2.svg" alt=""></div>
+      </div>
+    </section>
+
+    <section class="slide dark" aria-label="Slide 4: How it works">
+      <div class="pad">
+        <p class="kicker">How it works</p>
+        <h2>Trade. Dispute. Rule.</h2>
+        <div class="cards">
+          <article class="card"><h3><b>01</b>Trade</h3><div>Rules, close time and bond are hashed at opening. A Gaussian pm-AMM prices YES and NO.</div></article>
+          <article class="card"><h3><b>02</b>Challenge</h3><div>Anyone bonds a proposed outcome. A different address matches the bond to open a court case.</div></article>
+          <article class="card"><h3><b>03</b>Seal and reveal</h3><div>Jurors who staked before the market opened commit a hash, then reveal the vote with a written reason.</div></article>
+          <article class="card"><h3><b>04</b>Pay out</h3><div>Winning shares redeem for 1 ugnot. The majority jurors split the losing bond. Ties settle INVALID.</div></article>
+        </div>
+      </div>
+      <span class="tag">Evenhand</span><span class="num">04</span>
+    </section>
+
+    <section class="slide dark" aria-label="Slide 5: Proof on Onyx">
+      <div class="pad">
+        <p class="kicker">Signed on Onyx · Dec 8, 2026</p>
+        <h2>A trader sold every share.<br><span>The court still said no.</span></h2>
+      </div>
+      <dl class="strip">
+        <div class="metric metric-blue"><dt>Gno packages live on Onyx</dt><dd>5</dd></div>
+        <div class="metric metric-black"><dt>Markets settled on-chain</dt><dd>2/2</dd></div>
+        <div class="metric metric-gray"><dt>Shares left. Still recused.</dt><dd>0</dd></div>
+        <div class="metric metric-white"><dt>ugnot redeemed by the winners</dt><dd>974,110</dd></div>
+      </dl>
+      <span class="tag">Court case #1 · market #2</span><span class="num">05</span>
+    </section>
+
+    <section class="slide light" aria-label="Slide 6: The ruling">
+      <div class="pad two">
+        <div>
+          <p class="kicker">Court case #1</p>
+          <h2 style="font-size:80px">Two votes for NO.<br><span>Both explained.</span></h2>
+          <p class="lede">The former holder’s ballot failed simulation with <code>conflicted</code>. Two eligible jurors revealed. The bonds and redemptions matched the ruling.</p>
+        </div>
+        <div class="quotes">
+          <blockquote>The signed opening report is absent.<cite>Juror 1 · NO</cite></blockquote>
+          <blockquote>The published rules require a signed opening report for YES, and the record has none.<cite>Juror 2 · NO</cite></blockquote>
+        </div>
+      </div>
+      <span class="tag">onyx.testnets.gno.land/r/…/evenhand/court/v1:case/1</span><span class="num">06</span>
+    </section>
+
+    <section class="slide light" aria-label="Slide 7: A reusable court">
+      <div class="pad">
+        <p class="kicker">Composable</p>
+        <h2>The market is client #1.<br><span>Bring the court to your realm.</span></h2>
+        <div class="cards three">
+          <article class="card"><h3><b>01</b>Court realm</h3><div>Open a case with your rules hash, conflict set and cutoff. Enforce the ruling in your realm.<code>court.OpenCase(…)</code></div></article>
+          <article class="card"><h3><b>02</b>jury package</h3><div>Case-bound commitments, reveals with reasons, quorum and strict majority.<code>p/…/evenhand/jury</code></div></article>
+          <article class="card"><h3><b>03</b>shares + pmamm</h3><div>Complete sets that remember every holder, and the pm-AMM curve.<code>p/…/evenhand/shares</code></div></article>
+        </div>
+      </div>
+      <span class="tag">Escrows · bounties · grants · games</span><span class="num">07</span>
+    </section>
+
+    <section class="slide dark" aria-label="Slide 8: Engineering">
+      <div class="pad two">
+        <div>
+          <p class="kicker">Built in Gno</p>
+          <h2>Three packages.<br><span>Two realms.</span></h2>
+          <p class="lede">Every page a judge sees is either the realm’s own <code>Render</code> or a read of its JSON over RPC.</p>
+        </div>
+        <ul class="checks">
+          <li><code>gno test</code> and <code>gno lint</code> pass across all five modules.</li>
+          <li>A signed gnodev rehearsal replays both lifecycles from a fresh clone.</li>
+          <li>Gaussian pricing on softfloat: about 0.44M gas per CDF evaluation.</li>
+          <li>All 12 deployed source files match the release byte for byte.</li>
+        </ul>
+      </div>
+      <span class="tag">github.com/mohitagarwal24/evenhand</span><span class="num">08</span>
+    </section>
+
+    <section class="slide dark" aria-label="Slide 9: What comes next">
+      <div class="pad">
+        <p class="kicker">Plan</p>
+        <h2>From testnet record<br><span>to a live court.</span></h2>
+        <div class="timeline">
+          <div><b>Dec 2026</b><p>Trade and register as a juror from the browser. Open community markets on Onyx.</p></div>
+          <div><b>Month 1</b><p>A second realm opens cases in the court: a milestone escrow with its own payout rules.</p></div>
+          <div><b>Month 2–3</b><p>Mainnet release after an independent review. Juror community and public dockets.</p></div>
+          <div><b>Month 6</b><p>Multi-outcome markets and court reuse across several Gno.land projects.</p></div>
+        </div>
+      </div>
+      <span class="tag">Evenhand</span><span class="num">09</span>
+    </section>
+
+    <section class="slide close" aria-label="Slide 10: Close">
+      <canvas class="mark-field" data-field="rise" aria-hidden="true"></canvas>
+      <div class="pad">
+        <p class="ethos-label">Evenhand / Ethos</p>
+        <h2>Whoever holds the bet doesn’t settle it.</h2>
+        <div class="links">
+          <span>Website</span><a href="https://evenhand-court.vercel.app">evenhand-court.vercel.app</a>
+          <span>Walkthrough</span><a href="https://evenhand-court.vercel.app/demo">evenhand-court.vercel.app/demo</a>
+          <span>Source</span><a href="https://github.com/mohitagarwal24/evenhand">github.com/mohitagarwal24/evenhand</a>
+          <span>Court</span><a href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1">Onyx court case #1</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <script type="module">
-    const slides = [...document.querySelectorAll(".slide")];
-    const prev = document.querySelector("#prev");
-    const next = document.querySelector("#next");
-    const progress = document.querySelector("#slide-index");
-    let index = 0;
-    function show(i) {
-      index = Math.min(slides.length - 1, Math.max(0, i));
-      slides.forEach((slide, n) => { slide.hidden = n !== index; });
-      prev.disabled = index === 0;
-      next.disabled = index === slides.length - 1;
-      progress.value = `${index + 1} / ${slides.length}`;
-    }
-    prev.onclick = () => show(index - 1);
-    next.onclick = () => show(index + 1);
-    addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") show(index - 1);
-      if (event.key === "ArrowRight") show(index + 1);
-    });
-    document.querySelector(".deck-nav").hidden = false;
-    show(0);
-  </script>
+  <a class="deck-home" href="/">← Evenhand</a>
+  <nav class="deck-nav" aria-label="Slides" hidden><button type="button" id="prev" aria-label="Previous slide">←</button><output id="slide-index" aria-live="polite"></output><button type="button" id="next" aria-label="Next slide">→</button></nav>
+  <script type="module" src="/src/pages/deck.js"></script>
 </body>
 </html>

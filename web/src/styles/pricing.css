@@ -1,0 +1,35 @@
+.pricing-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 14px; }
+.probability-instrument, .pricing-comparison { min-width: 0; border: 1px solid var(--card-line); background: var(--panel); }
+.probability-instrument { padding: 0 clamp(16px, 2.2vw, 30px) clamp(16px, 2vw, 24px); }
+.probability-instrument figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; padding-block: 16px; border-bottom: 1px solid var(--card-line); }
+.price-readout { display: flex; align-items: baseline; gap: 11px; }
+.probability-instrument label, .instrument-key { color: var(--muted-dark); font: 400 .76rem/1.3 var(--mono); }
+.instrument-key { display: inline-flex; align-items: center; gap: 8px; }
+.instrument-key i { width: 8px; height: 8px; background: var(--blue); }
+.probability-instrument output { color: var(--white); font: 400 clamp(1.6rem, 4vw, 3.8rem)/1 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+#probability-chart { height: clamp(200px, 21vw, 300px); }
+.axis-label { margin-top: 6px; color: var(--muted-dark); font: 400 .72rem/1.3 var(--mono); text-align: center; }
+.probability-instrument .axis-label { text-align: left; }
+.probability-controls { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 12px; }
+input[type="range"] { display: block; width: 100%; min-height: 28px; cursor: pointer; accent-color: var(--blue); }
+.probability-instrument input { width: 42%; min-width: 80px; margin: 0; }
+body:not(.charts-ready) :is(#probability-chart, #loss-chart, .axis-label, input[type="range"], .range-label, .pricing-controls) { display: none; }
+.charts-ready .chart-fallback { display: none; }
+.chart-fallback { margin-top: 12px; color: var(--muted-dark); font-size: .87rem; }
+.pricing-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 18px clamp(14px, 2vw, 24px) 0; }
+.range-label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 5px 12px; font-size: .84rem; font-weight: 500; }
+.range-label output, .loss-legend output { color: var(--blue-soft); font: 500 .84rem/1.35 var(--mono); }
+.pricing-controls input { margin: 6px 0 12px; }
+.loss-instrument { min-width: 0; padding: clamp(15px, 2vw, 24px); border-top: 1px solid var(--card-line); }
+.loss-instrument figcaption { font-size: .92rem; font-weight: 500; }
+.loss-legend { display: flex; flex-wrap: wrap; gap: 6px 23px; margin: 10px 0 14px; color: var(--muted-dark); }
+.legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 400; }
+.legend-item i { width: 15px; height: 0; border-top: 2px solid var(--blue-soft); }
+.legend-item + .legend-item i { border-top: 2px dashed #8a9096; }
+.legend-item + .legend-item output { color: #b9bdbd; }
+#loss-chart { height: clamp(150px, 17vw, 235px); }
+.research-link { margin-top: 18px; }
+
+@media (max-width: 860px) {
+  .pricing-layout { grid-template-columns: 1fr; }
+}

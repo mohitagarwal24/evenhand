@@ -40,10 +40,10 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 
 - [x] Build the market board, sample-data labels, court walkthrough, and interactive pricing comparison.
 - [x] Finish the scroll-motion pass and verify desktop, mobile, keyboard controls and reduced motion.
-- [x] Connect the published site to the deployed realm and verify the links and unavailable-data behavior. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
+- [x] Connect the published site to the deployed realm and verify the links and unavailable-data behavior. [Evenhand website](https://evenhand-court.vercel.app)
 - [x] Refresh the presentation and README with actual Onyx links.
 - [x] Add the final Onyx walkthrough and transaction links to the presentation and README. [Demo evidence](demo.md)
-- [x] Put the signed court record on the homepage and link each step of the scroll replay to its public evidence. [Case replay](https://mohitagarwal24.github.io/evenhand/#case)
+- [x] Put the signed court record on the homepage and link each step of the scroll replay to its public evidence. [Case replay](https://evenhand-court.vercel.app/court#case)
 - [x] Link live jury markets to their canonical cases and load phase, deadlines, and published reasons on demand after checking case identity.
 
 ### 3. Deploy the contracts to Onyx
@@ -58,7 +58,7 @@ Recusal works with the recorded addresses. Separate wallets can conceal conflict
 ### 4. Assemble the submission
 
 - [x] Publish the source repository and verify a fresh clone. [Evenhand on GitHub](https://github.com/mohitagarwal24/evenhand)
-- [x] Record the working Onyx demo. Show the fact path, the trader's rejected ballot, the court's reasons and the resulting payouts. [Captioned walkthrough](https://mohitagarwal24.github.io/evenhand/demo.html)
+- [x] Record the working Onyx demo. Show the fact path, the trader's rejected ballot, the court's reasons and the resulting payouts. [Captioned walkthrough](https://evenhand-court.vercel.app/demo)
 - [x] Verify the live realm, public source, README, working video and short description from a signed-out client. [Submission materials](demo.md)
 - [ ] Submit to DoraHacks under Evenhand. Use the verified links for the release announcement. [Gnome Tavern](https://dorahacks.io/hackathon/gnome-tavern)
 

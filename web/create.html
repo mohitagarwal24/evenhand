@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- @head -->
+  <title>Create a market · Evenhand</title>
+  <meta name="description" content="Open a binary prediction market on Gno.land that settles from a chain fact or through a bonded proposal and a recused court.">
+  <meta property="og:title" content="Create an Evenhand market">
+  <meta property="og:description" content="Seal the rules, fund the pool and open a market on Onyx from your Adena wallet.">
+  <script type="module" src="/src/pages/create.js"></script>
+</head>
+<body data-page="markets">
+  <!-- @nav -->
+  <main id="main" class="app-page" tabindex="-1">
+    <div class="wrap app-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/markets#board">Markets</a><span aria-hidden="true">/</span><span>Create</span></nav>
+      <h1 class="app-title">Create a market</h1>
+      <p class="app-lede">The question, rules, close time and settlement terms are hashed when the market opens and can’t change afterward. Your funding becomes the pool’s liquidity, and you earn the 1% trading fee.</p>
+    </div>
+    <form class="wrap app-grid" id="create-form" novalidate>
+      <div class="app-main">
+        <article class="panel" aria-labelledby="kind-title">
+          <h2 id="kind-title">How it settles</h2>
+          <div class="seg" role="group" aria-labelledby="kind-title">
+            <button type="button" data-kind="1" aria-pressed="true">Chain fact</button>
+            <button type="button" data-kind="2" aria-pressed="false">Jury</button>
+          </div>
+          <p class="panel-note" id="kind-note"></p>
+        </article>
+
+        <article class="panel" aria-labelledby="question-title">
+          <h2 id="question-title">Question and rules</h2>
+          <div class="field-row">
+            <label for="question">Question <span class="hint" id="question-count"></span></label>
+            <input class="input" id="question" required maxlength="240" placeholder="Will Onyx reach block 2,000,000 before January 1, 2027?">
+          </div>
+          <div class="field-row">
+            <label for="rules">Resolution rules <span class="hint" id="rules-count"></span></label>
+            <textarea class="input" id="rules" required maxlength="2048" placeholder="Say exactly what counts as YES and NO, and which source decides."></textarea>
+          </div>
+        </article>
+
+        <article class="panel" id="fact-panel" aria-labelledby="fact-title">
+          <h2 id="fact-title">Condition</h2>
+          <div class="field-row">
+            <label for="fact-kind">The market settles YES when</label>
+            <select class="input" id="fact-kind">
+              <option value="2">Onyx block height reaches a number</option>
+              <option value="1">Registered Gno.land users reach a number</option>
+              <option value="3">An address balance reaches an amount</option>
+              <option value="4">An earlier Evenhand market settles YES</option>
+            </select>
+          </div>
+          <div class="field-row" id="target-row" hidden>
+            <label for="fact-target" id="target-label">Address</label>
+            <input class="input" id="fact-target" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field-row" id="threshold-row">
+            <label for="fact-threshold" id="threshold-label">Threshold</label>
+            <div class="input-unit"><input class="input" id="fact-threshold" inputmode="decimal" autocomplete="off"><span id="threshold-unit"></span></div>
+            <p class="hint" id="threshold-hint"></p>
+          </div>
+        </article>
+
+        <article class="panel" id="jury-panel" aria-labelledby="jury-title" hidden>
+          <h2 id="jury-title">Dispute terms</h2>
+          <p class="panel-note" id="juror-count">Checking the juror pool…</p>
+          <div class="field-grid">
+            <div class="field-row"><label for="propose-hours">Proposal window</label><div class="input-unit"><input class="input" id="propose-hours" inputmode="decimal" value="24"><span>hours</span></div></div>
+            <div class="field-row"><label for="challenge-hours">Challenge window</label><div class="input-unit"><input class="input" id="challenge-hours" inputmode="decimal" value="24"><span>hours</span></div></div>
+            <div class="field-row"><label for="commit-hours">Juror commit window</label><div class="input-unit"><input class="input" id="commit-hours" inputmode="decimal" value="24"><span>hours</span></div></div>
+            <div class="field-row"><label for="reveal-hours">Juror reveal window</label><div class="input-unit"><input class="input" id="reveal-hours" inputmode="decimal" value="24"><span>hours</span></div></div>
+            <div class="field-row"><label for="quorum">Quorum</label><div class="input-unit"><input class="input" id="quorum" inputmode="numeric" value="3"><span>jurors</span></div></div>
+            <div class="field-row"><label for="bond">Proposal and challenge bond</label><div class="input-unit"><input class="input" id="bond" inputmode="decimal" value="1"><span>GNOT</span></div></div>
+          </div>
+          <p class="hint">Each window must be between 1 minute and 30 days.</p>
+        </article>
+      </div>
+
+      <aside class="app-side">
+        <article class="panel panel-blue" aria-labelledby="pool-title">
+          <h2 id="pool-title">Pool</h2>
+          <div class="field-row">
+            <label for="close-at">Trading closes</label>
+            <input class="input" id="close-at" type="datetime-local" required>
+            <p class="hint" id="close-hint"></p>
+          </div>
+          <div class="field-row">
+            <label for="start-price">Starting YES price <output id="start-price-out" for="start-price">50%</output></label>
+            <input id="start-price" type="range" min="1" max="99" value="50">
+          </div>
+          <div class="field-row">
+            <label for="funding">Funding</label>
+            <div class="input-unit"><input class="input" id="funding" inputmode="decimal" value="5"><span>GNOT</span></div>
+            <p class="hint">At least 1 GNOT. More funding means deeper liquidity.</p>
+          </div>
+          <dl class="quote" id="create-summary"></dl>
+          <p class="quote-status error-line" id="create-error" role="alert"></p>
+          <button type="submit" class="btn btn-blue btn-block" id="create-submit">Connect wallet</button>
+          <p class="panel-note trade-note">Opening uses your wallet on <span data-realm-network>Onyx testnet</span>. As the creator, you’re recused from the market’s court case.</p>
+        </article>
+      </aside>
+    </form>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

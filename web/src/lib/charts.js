@@ -1,13 +1,13 @@
 const chartPalettes = {
   probability: {
-    axes: "#dbe1ff",
-    grid: "#8faaff39",
-    marker: "#e3fc8e",
+    axes: "#9a9f9f",
+    grid: "#ffffff14",
+    marker: "#ffffff",
   },
   loss: {
-    axes: "#515569",
-    grid: "#d7dbe6",
-    marker: "#283dc8",
+    axes: "#9a9f9f",
+    grid: "#ffffff14",
+    marker: "#8fb4ff",
   },
 };
 
@@ -33,7 +33,7 @@ export function drawChart(canvas, { theme, xRange, yRange, xTicks, yTicks, lines
   ctx.lineWidth = 1;
   ctx.strokeStyle = palette.grid;
   ctx.fillStyle = palette.axes;
-  ctx.font = '11px "IBM Plex Mono", monospace';
+  ctx.font = '11px "Geist Mono", monospace';
   ctx.textBaseline = "middle";
   ctx.textAlign = "right";
 
@@ -105,9 +105,9 @@ function drawReserveStems(ctx, points, toX, toY, activeX, baseline) {
     const [coordinate, probability] = points[i];
     const x = toX(coordinate);
     const y = toY(probability);
-    ctx.strokeStyle = coordinate <= activeX ? "#8da7ff65" : "#647cb947";
+    ctx.strokeStyle = coordinate <= activeX ? "#246eec80" : "#ffffff1c";
     segment(ctx, x, y, x, baseline);
-    ctx.fillStyle = coordinate <= activeX ? "#9cb3ff" : "#748cc9";
+    ctx.fillStyle = coordinate <= activeX ? "#8fb4ff" : "#6b7070";
     ctx.fillRect(x - 1, y - 1, 2, 2);
   }
 }

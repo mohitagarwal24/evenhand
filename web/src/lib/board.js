@@ -1,34 +1,18 @@
-import { deployment } from "./realms.mjs";
+import { queryJSON } from "./chain.js";
+import { deployment } from "./realms.js";
 
-const board = document.querySelector("#markets");
-const status = document.querySelector("#live-status");
-const note = document.querySelector("#market-note");
-const table = document.querySelector("#market-table");
-const list = document.querySelector("#market-list");
-const empty = document.querySelector("#market-empty");
-const loading = document.querySelector("#market-loading");
+export { queryJSON };
+
 const outcomes = [null, "YES", "NO", "INVALID"];
+const YES = 0;
+const NO = 1;
 const casePhases = new Map([
   ["Commit", { action: "Eligible jurors can commit a vote", deadline: "commitEnd" }],
   ["Reveal", { action: "Jurors can reveal their votes and reasons", deadline: "revealEnd" }],
   ["Awaiting finalization", { action: "Anyone can finalize the case on-chain" }],
   ["Finalized", {}],
 ]);
-const deadlineFormat = new Intl.DateTimeFormat(undefined, {
-  dateStyle: "medium",
-  timeStyle: "medium",
-  timeZone: "UTC",
-});
-
-function showState(state, label, explanation = "") {
-  board.dataset.state = state;
-  table.hidden = state === "empty" || state === "loading";
-  empty.hidden = state !== "empty";
-  loading.hidden = state !== "loading";
-  note.textContent = explanation;
-  note.hidden = !explanation;
-  status.textContent = label;
-}
+const deadlineFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" });
 
 function node(tag, text, className) {
   const item = document.createElement(tag);
@@ -37,26 +21,9 @@ function node(tag, text, className) {
   return item;
 }
 
-async function queryJSON(expression) {
-  const bytes = new TextEncoder().encode(expression);
-  const data = "0x" + Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-  const url = new URL("/abci_query", deployment.rpc);
-  url.search = new URLSearchParams({ path: '"vm/qeval"', data });
-  const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
-  if (!response.ok) throw new Error("RPC offline");
-  const payload = (await response.json()).result?.response?.ResponseBase;
-  if (payload?.Error || !payload?.Data) throw new Error("Realm unavailable");
-  const decoded = new TextDecoder().decode(Uint8Array.from(atob(payload.Data), (character) => character.charCodeAt(0)));
-  if (!decoded.startsWith("(") || !decoded.endsWith(" string)")) throw new Error("Unexpected query type");
-  const json = JSON.parse(decoded.slice(1, -8));
-  if (typeof json !== "string") throw new Error("Unexpected query value");
-  return JSON.parse(json);
-}
-
 function revealedReasons(votes) {
   if (!Array.isArray(votes)) return [];
   if (votes.length === 0) return [node("p", "No votes have been revealed.")];
-
   const reasons = document.createElement("ul");
   for (const entry of votes) {
     if (entry?.revealed === false || !Number.isInteger(entry?.vote) || !outcomes[entry.vote] ||
@@ -131,6 +98,13 @@ function caseDetails({ caseId, rulesHash }) {
   return details;
 }
 
+function tradeLink(id, side) {
+  const link = node("a", side === YES ? "Buy YES" : "Buy NO", "trade-link");
+  link.href = `/market?id=${id}&side=${side}`;
+  link.setAttribute("aria-label", `${link.textContent} on market ${id}`);
+  return link;
+}
+
 function marketRow(record) {
   if (!Number.isSafeInteger(record.id) || record.id < 1 || typeof record.question !== "string" ||
       typeof record.phase !== "string" || ![1, 2].includes(record.kind) ||
@@ -144,12 +118,12 @@ function marketRow(record) {
   title.scope = "row";
   const question = record.demo === true ? record.question.replace(/^\[DEMO\] /, "") : record.question;
   const link = node("a", question);
-  link.href = `${deployment.markets}:m/${record.id}`;
+  link.href = `/market?id=${record.id}`;
   title.append(link);
   const settlement = node("td", record.kind === 1 ? "Chain fact" : "Jury", "settlement");
   if (record.kind === 2 && Number.isSafeInteger(record.caseId) && record.caseId > 0 && deployment.court) {
     const caseLink = node("a", `Court case ${record.caseId}`, "market-case-link");
-    caseLink.href = `${deployment.court}:case/${record.caseId}`;
+    caseLink.href = `/jury#case-${record.caseId}`;
     settlement.append(caseLink);
     if (typeof record.rulesHash === "string" && /^[a-f0-9]{64}$/i.test(record.rulesHash)) {
       link.id = `market-question-${record.id}`;
@@ -158,43 +132,87 @@ function marketRow(record) {
     }
   }
   const state = node("td", record.phase, "market-state");
-  if (record.demo === true) state.append(node("span", "Demo", "demo-label"));
-  const result = outcomes[record.res] ?? `${(record.priceBps / 100).toFixed(2)}% YES`;
-
-  row.append(
-    title,
-    settlement,
-    state,
-    node("td", result, "market-result"),
-  );
+  if (record.demo === true) state.append(node("span", "Walkthrough", "demo-label"));
+  const result = node("td", outcomes[record.res] ?? `${(record.priceBps / 100).toFixed(1)}% YES`, "market-result");
+  if (record.phase === "Open") {
+    const trade = node("span", "", "trade-links");
+    trade.append(tradeLink(record.id, YES), tradeLink(record.id, NO));
+    result.append(trade);
+  }
+  row.append(title, settlement, state, result);
   return row;
 }
 
-async function loadMarkets() {
+export function connectBoard(board) {
+  const status = board.querySelector("#live-status");
+  const note = board.querySelector("#market-note");
+  const table = board.querySelector("#market-table");
+  const list = board.querySelector("#market-list");
+  const empty = board.querySelector("#market-empty");
+  const loading = board.querySelector("#market-loading");
+  const failed = board.querySelector("#market-error");
+
+  function showState(state, label, explanation = "") {
+    board.dataset.state = state;
+    table.hidden = state !== "ready";
+    empty.hidden = state !== "empty";
+    loading.hidden = state !== "loading";
+    failed.hidden = state !== "error";
+    note.textContent = explanation;
+    note.hidden = !explanation;
+    status.textContent = label;
+  }
+
   const { network, realm } = deployment;
-  showState("loading", `${network} · Loading`);
-
-  try {
-    const records = await queryJSON(`${realm}.MarketsJSON(0,6)`);
-    if (!Array.isArray(records)) throw new Error("Unexpected market list");
-
-    if (records.length === 0) {
-      showState("empty", `${network} · Empty`);
+  async function load() {
+    if (!deployment.valid) {
+      showState("error", "Invalid realm", "The realm path in the link is invalid.");
       return;
     }
+    showState("loading", `${network} · Loading`);
+    try {
+      const records = await queryJSON(`${realm}.MarketsJSON(0,20)`);
+      if (!Array.isArray(records)) throw new Error("Unexpected market list");
+      if (records.length === 0) {
+        showState("empty", `${network} · No markets yet`);
+        return;
+      }
+      const rank = (record) => (record.phase === "Open" ? 0 : record.res ? 2 : 1);
+      records.sort((a, b) => rank(a) - rank(b) || b.id - a.id);
+      list.replaceChildren(...records.map(marketRow));
+      const open = records.filter((record) => record.phase === "Open").length;
+      const parts = [open ? `${open} open for trading. Pick a market to trade from your wallet.` : "No market is open for trading right now."];
+      if (records.some((record) => record.demo === true)) parts.push("Rows marked Walkthrough were opened for the recorded walkthrough.");
+      showState("ready", `${network} · Live realm data`, parts.join(" "));
+    } catch {
+      showState("error", `${network} · Unreachable`, "");
+    }
+  }
+  board.querySelector("#market-retry")?.addEventListener("click", load);
+  load();
+}
 
-    list.replaceChildren(...records.map(marketRow));
-    const explanation = records.some((record) => record.demo === true)
-      ? "Rows marked Demo were created for a walkthrough."
-      : "Showing up to six recent markets.";
-    showState("ready", `${network} · Realm data`, explanation);
+export async function loadStats() {
+  const tiles = document.querySelectorAll('[data-stat="settled"]');
+  if (!tiles.length || !deployment.valid) return;
+  try {
+    const { markets, settled } = await queryJSON(`${deployment.realm}.StatsJSON()`);
+    if (!Number.isSafeInteger(markets) || !Number.isSafeInteger(settled) || markets < 1 || settled > markets) return;
+    for (const tile of tiles) {
+      tile.dataset.final = `${settled}/${markets}`;
+      tile.textContent = tile.dataset.final;
+    }
   } catch {
-    showState("fallback", "Fallback samples", `Couldn’t load ${network} markets. These prices and outcomes are illustrative.`);
+    // The recorded value stays in place.
   }
 }
 
-if (deployment.valid) {
-  loadMarkets();
-} else {
-  showState("fallback", "Fallback samples", "The realm URL is invalid. These prices and outcomes are illustrative.");
+export async function loadCases() {
+  if (!deployment.valid || !deployment.courtRealm) return null;
+  try {
+    const cases = await queryJSON(`${deployment.courtRealm}.CasesJSON(0,50)`);
+    return Array.isArray(cases) ? cases : null;
+  } catch {
+    return null;
+  }
 }

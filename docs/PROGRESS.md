@@ -2,7 +2,7 @@
 
 ## Current stage
 
-All five `v1` packages are active on Onyx and match the public runtime source after the namespace rewrite. Both signed demo markets settled on Onyx. The former holder's ballot was rejected, both eligible jurors revealed, and the ruling paid the winning NO holder. The recording and submission materials are public. The DoraHacks entry still needs submission. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Jury case](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) · [Demo video](https://mohitagarwal24.github.io/evenhand/demo.html)
+All five `v1` packages are active on Onyx and match the public runtime source after the namespace rewrite. Both signed walkthrough markets settled on Onyx. The website at [evenhand-court.vercel.app](https://evenhand-court.vercel.app) now signs every realm call with Adena. The launch fact markets need one signed run of `scripts/open-markets.sh`. A jury market needs at least two more staked jurors first. The DoraHacks entry still needs submission. [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Jury case](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) · [Design guide](design/DESIGN.md)
 
 ## Verified work
 
@@ -13,11 +13,35 @@ All five `v1` packages are active on Onyx and match the public runtime source af
 | Jury market | Onyx rejected the former holder's ballot during simulation. The signed NO ruling returned the challenger bond, paid both jurors, and paid the challenger 974,110 ugnot for winning shares. The former holder received zero. |
 | Market board | The signed jury market links to Court Case 1. Verified the on-demand case read with real Onyx and with fixtures for commit, reveal, finalization, absent legacy fields, and unavailable or mismatched court data. |
 | Scroll motion | Chrome verified the four-stage replay in both directions, keyboard access, reduced-motion changes, static content without JavaScript, and layouts from 320 to 1440 px. |
+| Website app | A local gnodev run drove every action through the site, with a test wallet that signs each Adena message with gnokey. It covered username claim, juror stake, fact and jury market creation, buys, sells, observation, redemption, proposal, challenge, recusal, sealed votes, reveal from a backup file, case finalization and market finalization. Buy and sell quotes matched the realm's fills within 0.1%. |
 | Deployment | The `v1` release is active on Onyx. All 12 non-test Gno source files match. The public realm pages and JSON show both settled markets and the published court ruling. |
 
 The [gas measurements](gas.md) distinguish signed local lifecycle calls from Onyx deployment receipts, initial realm storage, and signed Onyx lifecycle calls.
 
 ## Development log
+
+### December 15 launch readiness
+
+- Added an Adena wallet layer. It connects, adds or switches to `onyx-1`, signs `/vm.m_call` messages and links each transaction. Without Adena, each action shows the matching `gnokey` command.
+- Added the market page, the create form, the portfolio and the juror desk. Quotes run the realm's pmamm functions in a `vm/qeval` query, so they match the fill. The juror desk hashes votes in the browser and saves each salt with a downloadable backup.
+- Removed the illustrative fallback rows from the board. A failed read now shows a retry state. Renamed the demo labels to walkthrough labels.
+- Added `scripts/open-markets.sh` to open the launch markets from a local key.
+
+
+### December 10 multipage website
+
+- Replaced the single page with a Vite multipage site for Vercel. The six pages are home, markets, court, build, demo and deck. Shared partials provide the head, nav and footer. [Site structure](design/DESIGN.md#site-structure)
+- Added an isometric scene engine with canvas and SVG output. The home stack now morphs one scene through five states as the five statements change. The same scenes generate the 22 static illustrations.
+- Added the Markets, Court and Build pages from the DeepBook Trade, token and Build layouts. Additions include Buy links on open rows, a bond donut from the case 1 receipts, package tabs and an integration sketch that uses the real `OpenCase` and `Result` signatures.
+- The Court page and README now state that a juror needs a free `nym-` username before staking. `Register` rejects an unnamed account.
+- Chrome checks passed at 1440 and 390 px on every page with no console errors and no horizontal overflow. Reduced motion and disabled JavaScript kept all statements, case content and receipts visible. The production build passed.
+
+### December 10 DeepBook redesign
+
+- Rebuilt the homepage in the DeepBook v2 layout: announcement bar, pill nav, mark-field hero, pinned settlement stack, audience cards, metric strip, light board and replay, build cards, dark pricing, ethos bars and cobalt footer. [Design guide](design/DESIGN.md)
+- Added eight generated isometric illustrations, a live settled-market tile from `StatsJSON`, and a juror Register action link.
+- Restyled the video page and rebuilt the 10-slide deck. Regenerated `evenhand-deck.pdf` from the browser deck.
+- Chrome checks passed at 1440 and 390 px. The stack advanced and reversed in order, the pager reached its target, and the page had no errors. Reduced motion and disabled JavaScript left all five statements visible. Removed the unused `web/style.css`.
 
 ### December 9 submission verification
 

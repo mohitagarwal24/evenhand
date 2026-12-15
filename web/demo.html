@@ -1,58 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Watch Evenhand settle a chain fact and a disputed jury market on Onyx testnet.">
-  <meta name="theme-color" content="#0d1018">
-  <title>Evenhand · Onyx demo</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="site.css">
+  <!-- @head -->
+  <title>Walkthrough · Evenhand</title>
+  <meta name="description" content="The signed Onyx walkthrough: a fact market settled by a chain observation and a jury market settled by a court ruling after a former holder was recused.">
+  <meta property="og:title" content="Evenhand walkthrough">
+  <meta property="og:description" content="Two markets. Two settlements. Every receipt public.">
+  <link rel="stylesheet" href="/src/styles/demo.css">
+  <script type="module" src="/src/pages/demo.js"></script>
 </head>
-<body class="demo-body">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="brand" href="./" aria-label="Evenhand home"><span class="brand-mark" aria-hidden="true"></span>evenhand</a>
-      <nav aria-label="Main navigation"><a href="./#markets">Market board</a><a href="./#case">Case replay</a></nav>
-      <a class="masthead-link" href="https://github.com/mohitagarwal24/evenhand">View source <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-  <main class="wrap demo-page" id="main" tabindex="-1">
-    <div class="demo-heading">
-      <div>
-        <p class="eyebrow">Onyx testnet · Recorded demo</p>
-        <h1>Two markets.<br>Two settlements.</h1>
-      </div>
-      <p class="demo-summary">A signed block observation settles the first market. A court ruling settles the second, after a trader who sold every share is recused.</p>
-    </div>
-    <div class="demo-layout">
-      <div class="demo-video">
-        <video class="demo-player" controls playsinline preload="metadata" poster="evenhand-onyx-demo-poster.webp" aria-label="Evenhand testnet demo with on-screen captions">
-          <source src="evenhand-onyx-demo.mp4" type="video/mp4">
-          <a href="evenhand-onyx-demo.mp4">Open the demo video</a>
-        </video>
-        <div class="demo-video-meta"><span>1:54 · On-screen captions</span><a href="evenhand-onyx-demo.mp4" download>Download MP4 <span aria-hidden="true">↓</span></a></div>
-      </div>
-      <section class="demo-evidence" aria-label="Demo evidence">
-        <article>
-          <p class="demo-outcome"><span>CHAIN FACT</span><strong>YES</strong></p>
-          <h2>Block height observed</h2>
-          <p>The buyer redeemed 196,777 ugnot.</p>
-          <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/1">Fact market <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <p class="demo-outcome"><span>JURY MARKET</span><strong>NO</strong></p>
-          <h2>Two jurors revealed</h2>
-          <p>The challenger redeemed 974,110 ugnot.</p>
-          <div class="demo-links">
-            <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/2">Jury market <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1">Court ruling <span aria-hidden="true">↗</span></a>
+<body data-page="demo">
+  <!-- @nav -->
+  <main id="main" tabindex="-1">
+    <section class="demo-hero" aria-labelledby="title">
+      <div class="wrap">
+        <div class="demo-heading">
+          <div>
+            <p class="eyebrow">Onyx testnet · Signed walkthrough</p>
+            <h1 id="title">Two markets.<br>Two settlements.</h1>
           </div>
-        </article>
-        <a class="text-link demo-replay-link" href="./#case">Follow the four-step case replay <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
+          <p class="lede">A signed block observation settles the first market. A court ruling settles the second, after a trader who sold every share is recused.</p>
+        </div>
+        <div class="demo-video" data-reveal>
+          <video class="demo-player" controls playsinline preload="metadata" poster="/evenhand-onyx-demo-poster.webp" aria-label="Evenhand testnet walkthrough with on-screen captions">
+            <source src="/evenhand-onyx-demo.mp4" type="video/mp4">
+            <a href="/evenhand-onyx-demo.mp4">Open the walkthrough video</a>
+          </video>
+          <div class="demo-video-meta"><span>On-screen captions</span><a href="/evenhand-onyx-demo.mp4" download>Download MP4 <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark outcomes" aria-labelledby="outcomes-title">
+      <div class="wrap">
+        <h2 class="sr-only" id="outcomes-title">Outcomes</h2>
+        <div class="outcome-grid" data-stagger>
+          <article class="outcome">
+            <img src="/art/fact.svg" alt="" width="320" height="220" loading="lazy">
+            <p class="outcome-tag"><span>01 · Chain fact</span><strong>YES</strong></p>
+            <h3>Block 1,718,397 observed</h3>
+            <p>A signed observation before close settled YES. The buyer redeemed 196,777 ugnot.</p>
+            <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/1">Fact market <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="outcome outcome-blue">
+            <img src="/art/court.svg" alt="" width="320" height="220" loading="lazy">
+            <p class="outcome-tag"><span>02 · Jury market</span><strong>NO</strong></p>
+            <h3>Two jurors revealed NO</h3>
+            <p>The former holder’s ballot was rejected. The challenger redeemed 974,110 ugnot and each juror received 500,000 ugnot.</p>
+            <div class="demo-links">
+              <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1:m/2">Jury market <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1">Court ruling <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark receipts" aria-labelledby="receipts-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 class="display" id="receipts-title" data-split>Check every step <span>yourself.</span></h2>
+          <p class="lede">Each row links to a signed transaction on the Onyx RPC. No wallet needed to read them.</p>
+        </div>
+        <ol class="receipt-list" role="list" data-stagger>
+          <li><b>01</b><div><h3>Height observation</h3><p>The chain reached block 1,718,397 and an observation settled the market YES.</p></div><a href="https://rpc.onyx.testnets.gno.land/tx?hash=0x0EF0994D2CF219432982743D374ECF0CD3F2192B97AA34A9411AE7DB4D95A176">0x0EF0…A176 <span aria-hidden="true">↗</span></a></li>
+          <li><b>02</b><div><h3>YES redemption</h3><p>The buyer redeemed 196,777 ugnot.</p></div><a href="https://rpc.onyx.testnets.gno.land/tx?hash=0x67334456DDF0B1459A67EC3EAAF393B6968A4ADC0C431A9E8031780957E6A381">0x6733…A381 <span aria-hidden="true">↗</span></a></li>
+          <li><b>03</b><div><h3>Full exit</h3><p>The trader sold all 974,763 YES shares. Onyx later rejected their ballot with <code>conflicted</code>.</p></div><a href="https://rpc.onyx.testnets.gno.land/tx?hash=0xF5D3EE76943E21EE51E43D42FEE36A15769E446661061AED6409B14DEB07E01D">0xF5D3…E01D <span aria-hidden="true">↗</span></a></li>
+          <li><b>04</b><div><h3>Ruling and bond transfers</h3><p>The challenger recovered the 1,000,000 ugnot bond. Each majority juror received 500,000 ugnot.</p></div><a href="https://rpc.onyx.testnets.gno.land/tx?hash=0x28AC8BA18EF41C7317B55D5F689FC5E93CC113FCA777460BADA3EC94EB21CF07">0x28AC…CF07 <span aria-hidden="true">↗</span></a></li>
+          <li><b>05</b><div><h3>Winning redemption</h3><p>The challenger redeemed 974,110 ugnot from the NO position.</p></div><a href="https://rpc.onyx.testnets.gno.land/tx?hash=0x3D9758522086587A9E77FB1217D768BDCBF8D18BEEF94B6CBB079D901017ADD5">0x3D97…ADD5 <span aria-hidden="true">↗</span></a></li>
+          <li><b>06</b><div><h3>Former holder redemption</h3><p>The trader who sold out redeemed zero.</p></div><a href="https://rpc.onyx.testnets.gno.land/tx?hash=0x8C792777D1EDE7A06B05C3BCD68E22E17782EACF20A6F3CA22AB1D9D2D8BA698">0x8C79…A698 <span aria-hidden="true">↗</span></a></li>
+        </ol>
+        <div class="receipt-actions">
+          <a class="btn btn-blue" href="/markets#board">Trade a live market</a>
+          <a class="btn btn-ghost" href="/court#case">Follow the case replay</a>
+          <a class="btn btn-ghost" href="/deck">Open the deck</a>
+        </div>
+      </div>
+    </section>
   </main>
+  <!-- @footer -->
 </body>
 </html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- @head -->
+  <title>Juror desk · Evenhand</title>
+  <meta name="description" content="Join the Evenhand court on Gno.land: claim a username, stake 1 GNOT, then seal and reveal votes on disputed markets.">
+  <meta property="og:title" content="Evenhand juror desk">
+  <meta property="og:description" content="Stake 1 GNOT, seal your vote, publish your reason. Every former holder is recused.">
+  <script type="module" src="/src/pages/jury.js"></script>
+</head>
+<body data-page="court">
+  <!-- @nav -->
+  <main id="main" class="app-page" tabindex="-1">
+    <div class="wrap app-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/court">Court</a><span aria-hidden="true">/</span><span>Juror desk</span></nav>
+      <h1 class="app-title">Juror desk</h1>
+      <p class="app-lede">Jurors decide disputed markets. You can serve on any case for a market that opened after you registered, unless you ever held its shares or took part in the dispute. Seal your vote, then reveal it with a public reason. A juror who seals and doesn’t reveal loses 20% of the stake.</p>
+    </div>
+    <div class="wrap app-grid">
+      <div class="app-main">
+        <section aria-labelledby="cases-title">
+          <div class="panel-title"><h2 id="cases-title">Court cases</h2><span class="loading-line" id="cases-status">Loading…</span></div>
+          <div class="item-list" id="case-list"></div>
+        </section>
+      </div>
+      <aside class="app-side">
+        <article class="panel panel-blue" aria-labelledby="status-title">
+          <h2 id="status-title">Join the court</h2>
+          <div id="join-body"><p class="panel-note">Connect a wallet to check your juror status.</p><button type="button" class="btn btn-blue btn-block" id="join-connect">Connect wallet</button></div>
+        </article>
+      </aside>
+    </div>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

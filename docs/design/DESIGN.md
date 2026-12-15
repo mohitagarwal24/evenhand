@@ -2,43 +2,98 @@
 
 ## Visual language
 
-Evenhand uses market outcomes, revealed ballots and transaction receipts as the page’s main visuals. The homepage opens on Court case #1, then makes the market board, case replay, recording and pricing model available as separate entry points. Keep the source and scope of the values visible wherever they appear.
+The website follows the DeepBook v2 layout language across six pages. Each page uses a black hero, cobalt panels, light reading sections and a cobalt footer. Every number on the site comes from the Onyx record, a realm query or the project's own pricing model.
 
-| Role | Style |
+| Token | Value | Use |
+| --- | --- | --- |
+| Blue | `#246eec`, hover `#3b80f5`, soft `#8fb4ff` | Announcement bar, CTAs, stack panel, number badges, footer |
+| Black and card | `#000`, `#1a1a1a`, panel `#111313`, line `#2a2d2d` | Heroes, cards, code, pricing, ethos |
+| Paper | `#fffffb`, muted `#666866`, line `#dcddd7` | Board, case replay, combinations, setup |
+| Tile gray | `#6b757e` | Third metric tile and gray art tiles |
+| Type | Geist for headings and body. Geist Mono for labels, axes, prices and code. | All pages |
+
+## Site structure
+
+The site is a Vite multipage app in `web/`. A small Vite plugin inserts the shared head, nav and footer from `web/partials/`. It also marks the current page in the nav from `<body data-page>`.
+
+```mermaid
+flowchart TD
+  pages["Page HTML: index, markets, market, create, portfolio, court, jury, build, demo, deck"] --> partials["partials/: head, nav, footer"]
+  pages --> scripts["src/pages/*.js"]
+  scripts --> site["src/lib/site.js: Lenis, GSAP, reveals"]
+  scripts --> iso["src/iso/: engine, morph, scenes"]
+  scripts --> data["src/lib/board.js and chain.js: vm/qeval reads and quotes"]
+  scripts --> wallet["src/lib/wallet.js: Adena signing"]
+  data --> rpc["Onyx RPC"]
+  wallet --> adena["Adena extension"]
+  adena --> rpc
+  iso --> art["scripts/draw-art.js writes public/art/*.svg"]
+```
+
+| Module | Responsibility |
 | --- | --- |
-| Paper and ink | `#f6f7f9` and `#151723` |
-| Supporting text and rules | `#515569` and `#cbd0dd` |
-| Hero verdict | Near-black `#0d1018`, an indigo evidence sheet, and lime `#e3fc8e` on the actual NO ruling and two revealed ballots. |
-| Case replay | A pale lavender canvas with a four-step evidence ledger. A dark indigo summary follows the reading position on taller desktop windows. |
-| Pricing | Two model instruments sit side by side when space allows. Navy and lavender mark the probability curve. Indigo and a dashed gray line differentiate the modeled losses. |
-| Typography | Geist for headings and body. IBM Plex Mono for evidence labels, axes, and market prices. |
-| Recording | A dark frame around the native video player, with a still from the recusal sequence, both Demo market outcomes and links to their Onyx records. |
+| `src/lib/site.js` | Starts Lenis, registers GSAP plugins, runs the page setup, then the shared reveals. Handles the nav, announcement and reduced-motion changes. |
+| `src/iso/engine.js` | Projects boxes, cylinders, planes, lines and studs to isometric polygons. Draws them to a canvas or an SVG string. |
+| `src/iso/morph.js` | Interpolates scene states and redraws a canvas for a scroll value. |
+| `src/iso/scenes.js` | Holds the five-state settlement stack, the assembly scene and the static illustrations. |
+| `src/lib/board.js` | Reads `MarketsJSON`, `StatsJSON`, `CaseJSON` and `CasesJSON` from the realm and builds the board. A failed read shows a retry state, never sample data. |
+| `src/lib/chain.js` | Parses typed `vm/qeval` results, reads market terms and positions, quotes trades with the pmamm package and computes vote hashes. |
+| `src/lib/wallet.js` | Connects Adena, adds or switches the network, signs `/vm.m_call` messages and shows transaction toasts. Without Adena it shows the `gnokey` command. |
+| `src/lib/realms.js` | Selects Onyx or gnodev for the session and derives the court and pmamm paths from the market realm. |
+| `src/lib/field.js` | Draws the hero fields: `rain`, `rise`, `grid`, `dots` and `arc`. Each field pauses off-screen. |
 
-The verdict and replay are a record of the December 8, 2026 signed Onyx walkthrough. The replay links to market #2, Court case #1 and public receipts. It retains this provenance when `?local` or `?realm=…` changes the market board’s network or package. The hero actions and the recording link to the case replay and to each other. The homepage’s configured Markets and Court links use the selected realm in `web/realms.mjs`.
+| Page | Sections |
+| --- | --- |
+| `/` | Rain hero, pinned settlement stack, audience cards, block assembly with Onyx metrics, verification, ethos |
+| `/markets` | Arc hero with card, settlement types, live board, why traders, pricing charts, primer cards, wallet setup |
+| `/court` | Dots hero, court metrics, signed case replay, juror duties, bond donut, timeline, join cards |
+| `/build` | Grid hero with card, why builders, package tabs, stacking combination cards, integration sketch, start cards |
+| `/market?id=N` | Header chips, price chart, settlement actions by phase, sealed terms, trade panel and position panel |
+| `/create` | Settlement type, question and rules, condition or dispute terms, pool funding and a send summary |
+| `/portfolio` | One row per market with shares, value and a Redeem button |
+| `/jury` | Join steps, court cases with eligibility, seal, restore, reveal and finalize actions |
+| `/demo` | Walkthrough video, two outcome cards and the six signed receipts |
+| `/deck` | Ten 1600 × 900 slides with keyboard navigation and print styles |
 
-The market board reads RPC data at page load. Keep its loading, empty, populated and fallback states distinct. A **Demo** tag is the realm record’s demo flag. Sample rows remain visible in the static page and return in a labeled fallback after a failed or invalid response. Both pricing charts use the project’s model and share the selected probability. Their values remain available as text.
-
-## Reference decisions
-
-The 223-frame DeepBook capture informed the dark-to-light page transitions, boundary markers and the use of a split composition to explain one idea at a time. Evenhand’s current scroll layout keeps the evidence cards in the document flow and pins their summary alongside them. The reference frames and private playback viewer live at `design/references/deepbook/` in the development workspace. [DeepBook on Awwwards](https://www.awwwards.com/sites/deepbook)
-
-Grids uses asymmetric alignment, horizontal rules and strong scale contrast. Evenhand applies these principles to the market table, case headings and evidence sheet. [Grids on Awwwards](https://www.awwwards.com/sites/grids-1)
+Run `npm run art` after you change a scene in `scenes.js`. The build also runs it.
 
 ## Motion rules
 
-| Element | Implemented behavior |
-| --- | --- |
-| Hero verdict | A short entrance introduces the card and fills the two recorded ballot blocks. Counts and amounts are visible from the start. |
-| Hero exit and market rule | Boundary markers spread and the indigo rule draws with viewport progress. Both reverse on upward scroll. |
-| Case replay | The evidence marker and progress rule follow the chapter crossing the midpoint of the viewport. At 980 × 650 px and above, a sticky evidence sheet displays that chapter’s result. Chapters follow native document order. Anchors and disclosures retain their ordinary behavior. |
-| Liquidity comparison | Scroll reveals the model paths. Focusing the comparison controls completes the paths so values and curves remain available during keyboard or pointer input. |
+The settlement stack is the main scroll scene. It pins the section and scrubs one isometric scene through five states while the statements change.
 
-Scroll updates share one animation-frame scheduler. Respect `prefers-reduced-motion` in CSS and JavaScript, including when the preference changes while the page is open. Reduced motion and disabled JavaScript leave all evidence cards, native disclosures and the recording available in document order. Reduced motion draws the full chart paths immediately. With JavaScript disabled, static text examples replace both charts. [W3C guidance on reduced motion in JavaScript](https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR40)
+| Element | Module | Behavior |
+| --- | --- | --- |
+| Settlement stack | `pages/home.js`, `iso/morph.js` | The section pins for 3.6 viewport heights. Each statement holds, then the art morphs to the next state over the middle 64% of its scroll range. The text lines rise out of masks. Pager buttons scroll to each state. |
+| Block assembly | `pages/home.js` | The section pins for 0.9 viewport height. Studded plates drop onto the base, then the blue block lands. |
+| Case replay | `pages/court.js` | The chapter in the reading position becomes active. At 980 × 650 px and above, a sticky blue panel shows the chapter result. |
+| Bond donut | `pages/court.js` | The arcs draw in once when the chart enters the viewport. |
+| Combination cards | `pages/build.js` | Each card sticks below the nav. The card shrinks and dims while the next card covers it, at 861 px and wider. |
+| Package tabs | `pages/build.js` | Arrow keys, Home and End move between tabs. The panel art rises in on change. |
+| Headings and cards | `lib/site.js` | `data-split` headings reveal by line. `data-reveal` and `data-stagger` blocks rise in once. |
+| Boundary squares | `lib/site.js` | The two squares spread with scroll progress and return on upward scroll. |
+
+Create pinned ScrollTriggers before the shared reveals. Otherwise the reveals measure positions without the pin spacing. `startSite(setup)` enforces this order.
+
+The site MUST respect `prefers-reduced-motion` in CSS and JavaScript, including changes while the page is open. With reduced motion, Lenis and all pins stay off. Fields draw one static frame. The stack shows five statements with five static illustrations. With JavaScript disabled, every statement, the case content, the receipts and the recording stay readable in document order. [W3C guidance on reduced motion in JavaScript](https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR40)
+
+## Reference decisions
+
+The 223-frame DeepBook capture is the source for the page set, the pinned split panel with morphing art, the hero cards, the stacking cards, the metric strip and the cobalt footer. The reference frames live at `design/` in the development workspace. [DeepBook v2](https://deepbook-v2-wip.webflow.io/) · [DeepBook on Awwwards](https://www.awwwards.com/sites/deepbook)
+
+| DeepBook page | Evenhand page |
+| --- | --- |
+| Home | `/` |
+| Trade | `/markets` |
+| Build | `/build` |
+| DEEP token | `/court`, with bond flows in place of token distribution |
 
 ## Review checklist
 
-- Open `#case` and each chapter directly. Scroll through the case in both directions, then resize across the sticky threshold.
-- Use Tab and Enter to reach chapter links and disclosures. Check that scrolling preserves the focused element and expanded state. Use the model sliders with the keyboard and verify both readouts.
-- Enable reduced motion during a replay and verify static case content and complete price paths. Check the homepage and native recording with JavaScript disabled.
-- Verify populated, empty, loading and fallback board states, the Demo label and the configured realm links. Verify the case evidence URLs and demo playback on phones and desktop.
-- Review the browser-rendered page before updating `docs/PROGRESS.md`.
+- Scroll the stack down and up. Expect states 1 to 5, then 5 to 1. Click each pager button.
+- Dismiss the announcement and reload. Expect the bar to stay hidden for the session.
+- Check each page at 390 px. Expect no horizontal overflow.
+- Enable reduced motion. Expect no pins, static fields and five visible statements.
+- Disable JavaScript. Expect five statements, the case replay text and static chart examples.
+- Check the settled tile against `StatsJSON` and the Register link against the court realm.
+- Run `npm run build` and `npm run preview`. Open every page and check the console.
+- Render `/deck` at 1600 × 900 and export the PDF. Check all ten slides.

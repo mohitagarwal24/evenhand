@@ -1,6 +1,6 @@
 # Release and demo checklist
 
-All five `v1` packages are live. The signed Onyx walkthrough settled a block-height market and a challenged jury market. All accounts in this walkthrough used faucet-funded testnet tokens. [Watch the demo](https://mohitagarwal24.github.io/evenhand/demo.html) · [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Onyx Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
+All five `v1` packages are live. The signed Onyx walkthrough settled a block-height market and a challenged jury market. All accounts in this walkthrough used faucet-funded testnet tokens. [Watch the walkthrough](https://evenhand-court.vercel.app/demo) · [Onyx Markets](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) · [Onyx Court](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1)
 
 ## Signed Onyx evidence
 
@@ -20,9 +20,9 @@ Evenhand is a prediction market on Gno.land with rules fixed at opening. A walle
 | Project name | Evenhand |
 | Testnet deployment | [Onyx Markets realm](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1) |
 | Public repository | [Evenhand on GitHub](https://github.com/mohitagarwal24/evenhand) |
-| Demo video | [Captioned walkthrough](https://mohitagarwal24.github.io/evenhand/demo.html) · [Direct MP4](https://mohitagarwal24.github.io/evenhand/evenhand-onyx-demo.mp4) |
-| Website | [Evenhand](https://mohitagarwal24.github.io/evenhand/) |
-| Court evidence | [Signed case replay](https://mohitagarwal24.github.io/evenhand/#case) · [Onyx court ruling](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) |
+| Demo video | [Captioned walkthrough](https://evenhand-court.vercel.app/demo) · [Direct MP4](https://evenhand-court.vercel.app/evenhand-onyx-demo.mp4) |
+| Website | [Evenhand](https://evenhand-court.vercel.app) |
+| Court evidence | [Signed case replay](https://evenhand-court.vercel.app/court#case) · [Onyx court ruling](https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1:case/1) |
 
 Submit through the Gnome Tavern event page by December 18, 2026 at 01:00 UTC. Keep the BUIDL link or confirmation so the submission can be verified. [Gnome Tavern on DoraHacks](https://dorahacks.io/hackathon/gnome-tavern/detail)
 
@@ -53,4 +53,6 @@ Use the calls in [the local smoke script](../scripts/smoke-local.sh) as a refere
 
 ## Update the public website
 
-GitHub Pages serves `web/` from the `gh-pages` branch. After committing changes to `web/` on `main`, run `git subtree push --prefix=web origin gh-pages`. Check the public board, both realm links, and the presentation after the Pages build completes. [Evenhand website](https://mohitagarwal24.github.io/evenhand/)
+Vercel builds `web/` with `npm run build` and serves `web/dist`. Set the project root directory to `web`, or run `npx vercel --prod` from `web/` after `vercel login`. After each deployment, check the live board, a market page quote, the wallet connection, the juror desk, both realm links and the deck. [Evenhand website](https://evenhand-court.vercel.app)
+
+To refresh the deck PDF, run the site locally, open `/deck` and print it to PDF at 1600 × 900 with background graphics on. Save the file over `docs/evenhand-deck.pdf`.

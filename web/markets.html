@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- @head -->
+  <title>Markets · Evenhand</title>
+  <meta name="description" content="Binary prediction markets on Gno.land with sealed rules, Gaussian pm-AMM pricing and a court that recuses every former holder.">
+  <meta property="og:title" content="Evenhand markets">
+  <meta property="og:description" content="Every market. One court. Live on Onyx.">
+  <link rel="stylesheet" href="/src/styles/markets.css">
+  <script type="module" src="/src/pages/markets.js"></script>
+</head>
+<body data-page="markets">
+  <!-- @nav -->
+  <main id="main" tabindex="-1">
+    <section class="hero hero-split" aria-labelledby="title">
+      <canvas class="field" data-field="arc" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <h1 id="title">Every market. One court. Live on Onyx.</h1>
+      </div>
+      <div class="hero-card">
+        <p>Binary markets with rules sealed at opening and prices from a Gaussian pm-AMM. When a result is disputed, a court that recuses every former holder decides it.</p>
+        <div class="actions">
+          <a class="btn btn-blue" href="#board">Open the board</a>
+          <a class="btn btn-white" href="#learn">New here? Start here</a>
+        </div>
+      </div>
+      <div class="boundary" aria-hidden="true"><span></span><span></span></div>
+    </section>
+
+    <section class="dark types" id="types" aria-labelledby="types-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 class="display" id="types-title" data-split>Two ways to settle.<br><span>One place to appeal.</span></h2>
+          <p class="lede">A market chooses how it settles when it opens. Chain facts settle themselves. Questions about the world go to a bonded proposal, and a challenge sends it to the court.</p>
+        </div>
+        <div class="type-grid" data-stagger>
+          <article class="type-card">
+            <div class="type-art type-art-paper"><img src="/art/fact.svg" alt="" width="320" height="240" loading="lazy"></div>
+            <h3>Fact market</h3>
+            <p>Settles on something the chain can see: a block height, a balance, a registry count or another market’s result. A signed observation before close settles YES.</p>
+          </article>
+          <article class="type-card">
+            <div class="type-art type-art-blue"><img src="/art/jury.svg" alt="" width="320" height="240" loading="lazy"></div>
+            <h3>Jury market</h3>
+            <p>Anyone bonds a proposed outcome. A different address can match the bond to challenge it. With no challenge, the proposal stands.</p>
+          </article>
+          <article class="type-card">
+            <div class="type-art type-art-gray"><img src="/art/court.svg" alt="" width="320" height="240" loading="lazy"></div>
+            <h3>Court case</h3>
+            <p>Jurors who staked before the market opened seal votes, then publish reasons. Every address that ever held a share is recused.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="light market-section" id="board" aria-labelledby="market-title" data-state="loading">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 class="display" id="market-title" data-split>Market board</h2>
+          <div>
+            <p class="lede">Read live from the Onyx realm. Open a market to trade from your Adena wallet with an exact quote. Jury markets link to their court case, with the phase, deadline and revealed reasons.</p>
+            <p id="live-status" class="data-label" role="status">Loading</p>
+          </div>
+        </div>
+        <div class="market-rule" aria-hidden="true"></div>
+        <table id="market-table" aria-labelledby="market-title" aria-describedby="market-note" hidden>
+          <thead>
+            <tr><th scope="col">Market</th><th scope="col">Settlement</th><th scope="col">Status</th><th scope="col">Price / result</th></tr>
+          </thead>
+          <tbody id="market-list"></tbody>
+        </table>
+        <p class="section-note" id="market-note" hidden></p>
+        <div class="market-message" id="market-loading"><p>Checking the realm for markets…</p></div>
+        <noscript><div class="market-message"><p>The board reads the realm with JavaScript. You can also browse it <a href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1">on Onyx</a>.</p></div></noscript>
+        <div class="market-message" id="market-empty" hidden>
+          <div>
+            <h3>No markets are open yet.</h3>
+            <p>Open the first one. It takes a question, rules, a close time and at least 1 GNOT of funding.</p>
+          </div>
+          <a class="text-link" href="/create">Create a market <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="market-message" id="market-error" hidden>
+          <div>
+            <h3>The Onyx node didn’t respond.</h3>
+            <p>No prices are shown rather than stale ones. Try again, or read the realm directly.</p>
+          </div>
+          <button type="button" class="btn btn-dark" id="market-retry">Try again</button>
+        </div>
+        <div class="actions realm-actions">
+          <a class="btn btn-blue" href="/create">Create a market</a>
+          <a class="btn btn-outline" href="/portfolio">Your positions</a>
+          <a class="btn btn-outline" href="https://onyx.testnets.gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/markets/v1" data-realm-link="markets">Markets realm on Onyx <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-traders" aria-labelledby="why-title">
+      <div class="why-stage">
+        <img class="why-coins" src="/art/coins.svg" alt="" width="300" height="360" aria-hidden="true">
+        <h2 class="why-title" id="why-title">Why traders<br>choose Evenhand</h2>
+      </div>
+      <div class="wrap why-grid" data-stagger>
+        <article><h3><b>01</b>Sealed terms</h3><p>The question, rules, close time and bond are hashed at opening. The realm’s source is public on-chain.</p></article>
+        <article><h3><b>02</b>Fully backed</h3><p>Every YES + NO pair holds 1 ugnot. The price math can’t mint a share without collateral.</p></article>
+        <article><h3><b>03</b>Prices for odds</h3><p>A Gaussian pm-AMM spreads losses to arbitrage evenly across probabilities and thins liquidity toward close.</p></article>
+        <article><h3><b>04</b>A fair verdict</h3><p>No trader, creator, proposer or challenger can judge the market. Selling first doesn’t change that.</p></article>
+      </div>
+    </section>
+
+    <section class="pricing dark" id="pricing" aria-labelledby="curve-title">
+      <div class="boundary boundary-top" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 class="display" id="curve-title" data-split>Liquidity pricing<br><span>for binary odds.</span></h2>
+          <p class="lede">Change the odds and the time remaining to see how the pricing curve and the modeled arbitrage losses respond. The same model runs in the realm.</p>
+        </div>
+        <div class="pricing-layout">
+          <figure class="probability-instrument">
+            <figcaption>
+              <span class="instrument-key"><i aria-hidden="true"></i>pm-AMM price model</span>
+              <div class="price-readout">
+                <label for="model-probability">YES probability</label>
+                <output for="model-probability" id="model-probability-label">65%</output>
+              </div>
+            </figcaption>
+            <canvas id="probability-chart" aria-hidden="true"></canvas>
+            <div class="probability-controls">
+              <p class="axis-label">Reserve difference ÷ liquidity</p>
+              <input id="model-probability" type="range" min="2" max="98" value="65">
+            </div>
+            <p class="chart-fallback">Example price. Equal reserves imply a 50% YES price.</p>
+          </figure>
+          <div class="pricing-comparison">
+            <div class="pricing-controls">
+              <div>
+                <div class="range-label"><label for="probability">YES probability</label><output id="probability-label" for="probability">65%</output></div>
+                <input type="range" id="probability" min="2" max="98" value="65">
+              </div>
+              <div>
+                <div class="range-label"><label for="remaining">Market time remaining</label><output id="remaining-label" for="remaining">75%</output></div>
+                <input type="range" id="remaining" min="10" max="100" value="75">
+              </div>
+            </div>
+            <figure class="loss-instrument">
+              <figcaption>
+                <span>Modeled loss per 1% of market lifetime</span>
+                <div class="loss-legend">
+                  <span class="legend-item"><i aria-hidden="true"></i>pm-AMM <output id="pm-rate">0.67%</output></span>
+                  <span class="legend-item"><i aria-hidden="true"></i>Constant product <output id="cp-rate">0.44%</output></span>
+                </div>
+              </figcaption>
+              <canvas id="loss-chart" aria-hidden="true"></canvas>
+              <p class="axis-label">YES probability</p>
+              <p class="chart-fallback">Example at 65% YES probability with 75% of the market’s lifetime remaining.</p>
+            </figure>
+          </div>
+        </div>
+        <a class="text-link text-link-soft research-link" href="https://www.paradigm.xyz/writing/pm-amm">Read the pm-AMM research <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="light learn" id="learn" aria-labelledby="learn-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 class="display" id="learn-title" data-split>Learn before<br><span>you trade.</span></h2>
+          <p class="lede">Four ideas cover everything a market does, from the first trade to the last redemption.</p>
+        </div>
+        <div class="learn-grid" data-stagger>
+          <article class="num-card"><h3><b>01</b>Complete sets</h3><div class="num-body"><p>1 ugnot mints one YES and one NO share. Buying YES sells the NO half to the pool, so every share stays backed.</p></div></article>
+          <article class="num-card"><h3><b>02</b>How the price moves</h3><div class="num-body"><p>The pool prices YES with a normal curve. Buying YES pushes the price up, and liquidity thins as close approaches.</p></div></article>
+          <article class="num-card"><h3><b>03</b>Disputes</h3><div class="num-body"><p>A proposer and a challenger each bond the same amount. The court rules, and the losing bond pays the majority jurors.</p></div></article>
+          <article class="num-card"><h3><b>04</b>Redemption</h3><div class="num-body"><p>A winning share redeems for 1 ugnot. INVALID pays half a ugnot per share, rounded down once per address.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="light setup" aria-labelledby="setup-title">
+      <div class="boundary boundary-top" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap setup-grid">
+        <figure class="setup-art" aria-hidden="true"><img src="/art/platform.svg" alt="" width="420" height="320" loading="lazy"></figure>
+        <div class="setup-copy">
+          <h2 class="display" id="setup-title" data-split>Trade from your own wallet.</h2>
+          <p class="lede">Every market lives in the Onyx realm. Install Adena, take testnet GNOT from the faucet, then connect on this site and trade. It takes about two minutes.</p>
+          <div class="actions">
+            <a class="btn btn-blue" href="https://adena.app">Get the Adena wallet</a>
+            <a class="btn btn-outline" href="https://faucet.gno.land">Testnet faucet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

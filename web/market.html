@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- @head -->
+  <title>Market · Evenhand</title>
+  <meta name="description" content="Trade, settle and redeem an Evenhand prediction market on Gno.land.">
+  <meta property="og:title" content="Evenhand market">
+  <meta property="og:description" content="Live market on the Onyx testnet. Trade from your Adena wallet.">
+  <script type="module" src="/src/pages/market.js"></script>
+</head>
+<body data-page="markets">
+  <!-- @nav -->
+  <main id="main" class="app-page" tabindex="-1">
+    <div class="wrap app-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/markets#board">Markets</a><span aria-hidden="true">/</span><span id="crumb-id">Market</span></nav>
+      <h1 class="app-title" id="market-question">Loading market…</h1>
+      <div class="meta-row" id="market-meta"></div>
+    </div>
+    <div class="wrap" id="market-error" hidden>
+      <div class="empty-state">
+        <h2>This market couldn’t be loaded.</h2>
+        <p id="market-error-text">Check the link, or try again in a moment.</p>
+        <div class="actions"><button type="button" class="btn btn-blue" id="market-retry">Try again</button><a class="btn btn-ghost" href="/markets#board">Back to the board</a></div>
+      </div>
+    </div>
+    <div class="wrap app-grid" id="market-body" hidden>
+      <div class="app-main">
+        <article class="panel" aria-labelledby="price-title">
+          <h2 id="price-title">YES price <small id="price-updated"></small></h2>
+          <div class="price-big"><strong id="price-value">–</strong><span id="price-caption"></span></div>
+          <div class="price-bar" aria-hidden="true"><i id="price-fill"></i></div>
+          <div class="price-bar-labels" aria-hidden="true"><span id="price-yes">YES</span><span id="price-no">NO</span></div>
+          <svg class="price-chart" id="price-chart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Price history"></svg>
+        </article>
+        <article class="panel" id="settle-panel" aria-labelledby="settle-title">
+          <h2 id="settle-title">Settlement</h2>
+          <div id="settle-body"></div>
+        </article>
+        <article class="panel" aria-labelledby="terms-title">
+          <h2 id="terms-title">Sealed terms</h2>
+          <p class="rules-text" id="market-rules"></p>
+          <dl class="terms" id="market-terms"></dl>
+        </article>
+      </div>
+      <aside class="app-side">
+        <article class="panel panel-blue" id="trade-panel" aria-labelledby="trade-title">
+          <h2 id="trade-title">Trade</h2>
+          <div id="trade-closed" hidden><p id="trade-closed-text"></p></div>
+          <div id="trade-open">
+            <div class="seg" role="tablist" aria-label="Trade type">
+              <button type="button" role="tab" aria-selected="true" data-mode="buy">Buy</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="sell">Sell</button>
+            </div>
+            <div class="field-row">
+              <span class="field-label" id="side-label">Outcome</span>
+              <div class="seg" role="group" aria-labelledby="side-label">
+                <button type="button" data-side="0" aria-pressed="true">YES <span data-side-price="0"></span></button>
+                <button type="button" data-side="1" aria-pressed="false">NO <span data-side-price="1"></span></button>
+              </div>
+            </div>
+            <div class="field-row">
+              <label for="trade-amount" id="trade-amount-label">Amount to spend</label>
+              <div class="input-unit"><input class="input" id="trade-amount" inputmode="decimal" autocomplete="off" value="1"><span id="trade-unit">GNOT</span></div>
+              <div class="input-actions" id="trade-presets"></div>
+            </div>
+            <dl class="quote" id="trade-quote" aria-live="polite"></dl>
+            <div class="field-row">
+              <label for="trade-slippage">Slippage tolerance</label>
+              <select class="input" id="trade-slippage">
+                <option value="0.01">1%</option>
+                <option value="0.02" selected>2%</option>
+                <option value="0.05">5%</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-blue btn-block" id="trade-submit">Connect wallet</button>
+            <p class="panel-note trade-note">Every share is backed by 1 ugnot. A 1% fee goes to the market creator.</p>
+          </div>
+        </article>
+        <article class="panel" id="position-panel" aria-labelledby="position-title">
+          <h2 id="position-title">Your position</h2>
+          <div id="position-body"><p class="panel-note">Connect a wallet to see your shares.</p></div>
+        </article>
+      </aside>
+    </div>
+  </main>
+  <!-- @footer -->
+</body>
+</html>
